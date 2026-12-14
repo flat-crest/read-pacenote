@@ -367,17 +367,21 @@ $('bBack').onclick=()=>scr('title');
 // ===== 読み上げ・評価・サウンド・一時停止 =====
 const NUM=['','ワン','ツー','スリー','フォー','ファイブ','シックス','セブン'];
 const TEN=['','テン','トゥエンティ','サーティ','フォーティ','フィフティ','シックスティ','セブンティ','エイティ','ナインティ','ハンドレッド'];
-const AU={ctx:null,fx:true,voice:true};
+const AU={ctx:null,fx:true,voice:true,vi:-1};
+const MALE=/otoya|ichiro|takumi|hattori|male|男|jp-x-(jac|jad|jaa)|ja-jp-x-ja[cd]/i,FEM=/female|女|kyoko|haruka|nanami|ayumi|sayaka|o-ren|mizuki|emi|ja-jp-x-(htm|jab|afa)/i;
+function jaList(){return speechSynthesis.getVoices().filter(x=>/^ja/i.test(x.lang))}
+function pickJa(){const ja=jaList();if(!ja.length)return null;if(AU.vi>=0&&ja[AU.vi])return ja[AU.vi];return ja.find(x=>MALE.test(x.name))||ja.find(x=>!FEM.test(x.name))||ja[0]}
+function voiceLabel(){if(AU.vi<0)return '声: 自動(男性優先)';const v=jaList()[AU.vi];return '声: '+(v?v.name:'自動')}
 const EN={'ワン':'one','ツー':'two','スリー':'three','フォー':'four','ファイブ':'five','シックス':'six','セブン':'seven','ライト':'right','レフト':'left','テン':'ten','トゥエンティ':'twenty','サーティ':'thirty','フォーティ':'forty','フィフティ':'fifty','シックスティ':'sixty','セブンティ':'seventy','エイティ':'eighty','ナインティ':'ninety','ハンドレッド':'one hundred','ゴー':'go'};
 const toEn=t=>t.split(' ').map(w=>EN[w]||w).join(' ');
 function say(t){
   if(!AU.voice||!window.speechSynthesis||!t)return;
   try{
-    const ss=speechSynthesis,vs=ss.getVoices(),jv=vs.find(x=>/^ja/i.test(x.lang)),ev=vs.find(x=>/^en/i.test(x.lang));
+    const ss=speechSynthesis,vs=ss.getVoices(),jv=pickJa(),ev=vs.find(x=>/^en/i.test(x.lang));
     const kana=/[\u30a1-\u30f6]/.test(t),useEn=kana&&!jv;
-    const u=new SpeechSynthesisUtterance(useEn?toEn(t):t);
+    const u=new SpeechSynthesisUtterance(useEn?toEn(t):t.replace(/ /g,''));
     if(useEn){u.lang='en-US';if(ev)u.voice=ev}else{u.lang='ja-JP';if(jv)u.voice=jv}
-    u.rate=1.4;u.pitch=.9;u.volume=1;
+    u.rate=1.25;u.pitch=(!useEn&&jv&&MALE.test(jv.name))?1:.7;u.volume=1;
     const go=()=>{try{ss.resume();ss.speak(u)}catch(e){}};
     if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,60)}else go();
   }catch(e){}
@@ -442,7 +446,7 @@ function pauseGame(){
   if(st!=='run'&&st!=='count')return;
   pst=st;st='pause';if(window.speechSynthesis)speechSynthesis.cancel();
   const on=x=>x?'ON':'OFF';
-  $('ov').querySelector('.card').innerHTML=`<h3>一時停止</h3><button class="btn" id="pR">再開</button><button class="btn g" id="pT">最初からやり直す</button><button class="btn g" id="pS">ステージ選択へ</button><button class="btn g" id="pM">タイトルへ</button><div class="tabs"><button id="tgF" class="${AU.fx?'on':''}">効果音 ${on(AU.fx)}</button><button id="tgV" class="${AU.voice?'on':''}">読み上げ ${on(AU.voice)}</button></div>`;
+  $('ov').querySelector('.card').innerHTML=`<h3>一時停止</h3><button class="btn" id="pR">再開</button><button class="btn g" id="pT">最初からやり直す</button><button class="btn g" id="pS">ステージ選択へ</button><button class="btn g" id="pM">タイトルへ</button><div class="tabs"><button id="tgF" class="${AU.fx?'on':''}">効果音 ${on(AU.fx)}</button><button id="tgV" class="${AU.voice?'on':''}">読み上げ ${on(AU.voice)}</button></div><button class="btn g" id="tgS">${voiceLabel()}</button>`;
   $('ov').classList.add('on');
   $('pR').onclick=()=>{st=pst;$('ov').classList.remove('on')};
   $('pT').onclick=start;
@@ -451,6 +455,13 @@ function pauseGame(){
   $('tgF').onclick=e=>{AU.fx=!AU.fx;e.target.textContent='効果音 '+on(AU.fx);e.target.classList.toggle('on',AU.fx)};
   $('tgV').onclick=e=>{AU.voice=!AU.voice;e.target.textContent='読み上げ '+on(AU.voice);e.target.classList.toggle('on',AU.voice)};
 }
+$('ov').addEventListener('click',e=>{
+  if(e.target.id!=='tgS')return;
+  const n=jaList().length;
+  if(!n){e.target.textContent='日本語の声がありません';return}
+  AU.vi=AU.vi+1>=n?-1:AU.vi+1;e.target.textContent=voiceLabel();
+  const o=AU.voice;AU.voice=true;say('フォー ライト');AU.voice=o;
+});
 $('bPause').onclick=pauseGame;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
 
