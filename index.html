@@ -55,6 +55,8 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:.95;font-weight:800;lett
 .rts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}.rts div{background:#0d1217;border-radius:8px;padding:6px 0}.rts b{display:block;font-size:30px;line-height:1}.rts span{font-size:15px;color:#9aa6af}
 .why small{display:block;font-size:20px;font-weight:600;color:#c3ccd3;margin-top:4px}
 .tipb{margin-top:12px;background:#0d1217;border-radius:10px;padding:10px 12px;font-size:18px;line-height:1.45;color:#c3ccd3}.tipb b{display:block;color:var(--acc);font-size:15px;letter-spacing:.12em;margin-bottom:2px}
+#drivers,#stages{overflow-y:auto}#drivers>*,#stages>*{flex-shrink:0}
+@media (max-height:720px){#drivers,#stages{padding:18px 14px;gap:8px}#drivers h2,#stages h2{font-size:32px;margin:0}#drList,#stList{gap:8px!important}.dr{padding:8px;gap:10px}.dr .av{flex-basis:64px}.dr .av svg{width:64px;height:64px}.bub{font-size:18px;padding:7px 10px;margin-bottom:5px}.bub::before{top:16px}.who{font-size:16px}.who b{font-size:20px}.mm{font-size:14px}.btn{font-size:26px;padding:10px 0}}
 .tabs{display:flex;gap:8px}.tabs button{flex:1;border:0;border-radius:10px;padding:8px;background:#1d262e;font-size:24px;font-weight:800}.tabs button.on{background:var(--acc);color:#14181c}
 .st{display:flex;justify-content:space-between;align-items:center;background:#1d262e;border:0;border-radius:12px;padding:14px 16px;text-align:left}.st b{font-size:40px;color:var(--acc)}.st span{font-size:22px;color:#c3ccd3;flex:1;margin-left:14px;line-height:1.2}.st i{font-style:normal;font-size:24px;font-weight:800}
 /* game */
@@ -159,7 +161,7 @@ const VMAX=44.4, ACC=9.5;          // 最高速(m/s) / 加速
 const BRAKE=11.5, BRAKE_PLAN=10;
 const GRIP=11.5, PLAN=.88;   // 摩擦円の半径(m/s²): 横加速度と前後加速度の合成がこれを超えるとグリップ善失 / ブレーキ計画の余裕    // ブレーキ減速(常に一定・約1.2G) / 減速計画値(m/s²)
 const LAT=8, SLIDE=4;              // 限界横加速度(約0.8G) / オーバースピード時の滑走減速(m/s²)
-const RAD=[0,12,20,32,50,80,130,220];            // 旋回半径(m) 1=きつい … 7=ほぼ直線
+const RAD=[0,20,30,32,50,80,130,220];            // 旋回半径(m) 1=きつい … 7=ほぼ直線
 const ANG=[0,150,110,85,60,42,28,16];            // 旋回角(度)
 const VC=RAD.map(r=>Math.sqrt(LAT*r));           // 限界旋回速度 v=√(a·r) (m/s)
 const STAGES=[
@@ -169,9 +171,9 @@ const STAGES=[
 let COURSE=STAGES[0].c,stage=0,driver=1;
 const START=20;
 const DRIVERS=[
-{n:'EASY',name:'ベテランの若手ドライバー',memo:'記憶力が良い。道は4秒で消える',life:4},
-{n:'NORMAL',name:'ベテランのおじさんドライバー',memo:'記憶力は普通。道は3秒で消える',life:3},
-{n:'HARD',name:'初心者のおじさんドライバー',memo:'記憶力が悪い。道は2秒で消える',life:2}];
+{n:'EASY',name:'ベテランの若手ドライバー',memo:'記憶力が良い。道は5秒で消える',life:5},
+{n:'NORMAL',name:'ベテランのおじさんドライバー',memo:'記憶力は普通。道は4秒で消える',life:4},
+{n:'HARD',name:'初心者のおじさんドライバー',memo:'記憶力が悪い。道は3秒で消える',life:3}];
 
 const $=id=>document.getElementById(id);
 const scr=n=>{for(const e of document.querySelectorAll('.scr'))e.classList.toggle('on',e.id===n)};
@@ -334,7 +336,7 @@ function showStages(){
 function showBrief(){
   const d=DRIVERS[driver],g=STAGES[stage];
   $('bSel').textContent='';
-  $('bLife').textContent=`リーディングしてから、ドライバーの記憶力しだいで2〜4秒たつと道が完全に消え、ドライバーは覚えていられません。まだ走っていない道が消えると、奈落へ転落してゲームオーバー。ブレーキの直前を狙って読みましょう。`;
+  $('bLife').textContent=`リーディングしてから、ドライバーの記憶力しだいで3〜5秒たつと道が完全に消え、ドライバーは覚えていられません。まだ走っていない道が消えると、奈落へ転落してゲームオーバー。ブレーキの直前を狙って読みましょう。`;
   scr('brief');
 }
 $('bGo').onclick=showDrivers;$('bBBack').onclick=()=>scr('title');
