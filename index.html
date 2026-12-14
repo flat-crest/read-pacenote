@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="ja">
 <head>
@@ -57,6 +58,8 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:.95;font-weight:800;lett
 .tipb{margin-top:12px;background:#0d1217;border-radius:10px;padding:10px 12px;font-size:18px;line-height:1.45;color:#c3ccd3}.tipb b{display:block;color:var(--acc);font-size:15px;letter-spacing:.12em;margin-bottom:2px}
 #drivers,#stages{overflow-y:auto}#drivers>*,#stages>*{flex-shrink:0}
 @media (max-height:720px){#drivers,#stages{padding:18px 14px;gap:8px}#drivers h2,#stages h2{font-size:32px;margin:0}#drList,#stList{gap:8px!important}.dr{padding:8px;gap:10px}.dr .av{flex-basis:64px}.dr .av svg{width:64px;height:64px}.bub{font-size:18px;padding:7px 10px;margin-bottom:5px}.bub::before{top:16px}.who{font-size:16px}.who b{font-size:20px}.mm{font-size:14px}.btn{font-size:26px;padding:10px 0}}
+.tk{white-space:nowrap}.tk.sg{font-size:clamp(17px,5.2vw,24px)}
+@media (max-height:900px){#ov .card{padding:14px;gap:8px}#ov h3{font-size:30px}.why{font-size:22px;padding:8px 10px}.why small{font-size:17px}.prg{margin-top:6px}.prg b{font-size:34px}.tipb{font-size:15px;margin-top:6px;padding:8px 10px}#ov .btn{font-size:24px;padding:9px 0}}
 .tabs{display:flex;gap:8px}.tabs button{flex:1;border:0;border-radius:10px;padding:8px;background:#1d262e;font-size:24px;font-weight:800}.tabs button.on{background:var(--acc);color:#14181c}
 .st{display:flex;justify-content:space-between;align-items:center;background:#1d262e;border:0;border-radius:12px;padding:14px 16px;text-align:left}.st b{font-size:40px;color:var(--acc)}.st span{font-size:22px;color:#c3ccd3;flex:1;margin-left:14px;line-height:1.2}.st i{font-style:normal;font-size:24px;font-weight:800}
 /* game */
@@ -69,9 +72,9 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:.95;font-weight:800;lett
 #tm{font-size:34px}
 #cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:800;color:var(--acc);pointer-events:none;text-shadow:0 0 30px #000}
 #hint{position:absolute;top:18px;left:0;right:0;text-align:center;font-size:24px;font-weight:600;color:var(--acc);pointer-events:none}
-#ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,7,10,.72);padding:24px;z-index:5}
+#ov{position:absolute;inset:0;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;background:rgba(5,7,10,.72);padding:12px;z-index:5}
 #ov.on{display:flex}
-#ov .card{width:100%;background:var(--panel);border:2px solid var(--acc);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+#ov .card{margin:auto;width:100%;background:var(--panel);border:2px solid var(--acc);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
 #ov h3{margin:0;font-size:40px}#ov p{margin:0;font-size:21px;color:#c3ccd3;line-height:1.35}
 #ov .bd{font-size:21px;color:#c3ccd3;line-height:1.35}
 .why{font-size:28px;font-weight:800;color:#fff;background:#0d1217;border-left:5px solid var(--acc);padding:10px 12px;border-radius:8px}
@@ -200,7 +203,7 @@ function build(){
     let s0=X.length-1;
     let k0=0;{const n=Math.round(RAD[g]*ANG[g]*Math.PI/180),ws=[];let sw=0;for(let i=0;i<n;i++){const w=Math.sin(Math.PI*(i+.5)/n);ws.push(w);sw+=w}k0=ANG[g]*Math.PI/180/sw;for(let i=0;i<n;i++){KAP[X.length-1]=k0*ws[i];add(1,dir*k0*ws[i])}}
     {const s1=X.length-1,ap=(s0+s1)/2,A=2.4*(1-(g-1)*.11);segs.push({type:'c',g,dir,vc:Math.sqrt(GRIP/k0),k0,s0,s1,ap,A,t:null,prof:mkProf(s0,s1,ap)})}
-    toks.push({c:1,say:`${NUM[g]} ${dir>0?'right':'left'}`,h:`${g}<b class="${m[2]}">${m[2]}</b>`});
+    toks.push({c:1,say:`${NUM[g]} ${dir>0?'ライト':'レフト'}`,h:`${g}<b class="${m[2]}">${m[2]}</b>`});
     s0=X.length-1;add(L,0);
     segs.push({type:'s',s0,s1:X.length-1,t:null});
     toks.push({c:0,say:L===5?'すぐ':TEN[L/10],h:L===5?'すぐ':L});
@@ -222,7 +225,7 @@ function build(){
     for(let p=r;p<r+6;p+=2){
       const pr=document.createElement('div');pr.className='pair';
       for(let k=p;k<p+2&&k<toks.length;k++){
-        const b=document.createElement('button');b.className='tk '+(toks[k].c?'c':'s');b.dataset.i=k;b.innerHTML=toks[k].h;pr.appendChild(b);
+        const b=document.createElement('button');b.className='tk '+(toks[k].c?'c':'s')+(toks[k].h==='すぐ'?' sg':'');b.dataset.i=k;b.innerHTML=toks[k].h;pr.appendChild(b);
       }
       row.appendChild(pr);
     }
@@ -233,7 +236,7 @@ function build(){
 // ===== 状態 =====
 let st='title',s,v,time,next,cdT,braking,dk,dyT,dq,ox,oy,oz,yaw,vy,vv,goT,fl,fd,info,finT,psi;
 function reset(){
-  build();s=START;v=0;time=0;next=0;cdT=0;$('fade').style.opacity=0;RT=[0,0,0,0,0];braking=false;ox=oy=oz=yaw=vy=0;goT=0;fl=false;fd=0;
+  build();s=START;v=0;time=0;next=0;cdT=0;$('fade').style.opacity=0;RT=[0,0,0,0,0];cdN=0;braking=false;ox=oy=oz=yaw=vy=0;goT=0;fl=false;fd=0;
   $('ov').classList.remove('on');$('hint').textContent='';
   refreshNotes();
 }
@@ -259,8 +262,8 @@ function die(k,q){sfx(k==='crash'?'crash':'fall');
 function update(dt){
   if(st==='count'){
     cdT+=dt;const n=3-Math.floor(cdT);
-    $('cd').textContent=n>0?n:'';
-    if(cdT>=3){st='run';goT=.8;$('cd').textContent='GO';$('hint').textContent='最初のノートをタップ'}
+    $('cd').textContent=n>0?n:'';if(n>0&&n!==cdN){cdN=n;say(['','ワン','ツー','スリー'][n])}
+    if(cdT>=3){st='run';goT=.8;$('cd').textContent='GO';say('ゴー');$('hint').textContent='最初のノートをタップ'}
     return;
   }
   if(goT>0){goT-=dt;if(goT<=0)$('cd').textContent=''}
@@ -362,14 +365,29 @@ $('rkList').onclick=e=>{const b=e.target.closest('[data-d]');if(b){rkD=+b.datase
 $('bBack').onclick=()=>scr('title');
 
 // ===== 読み上げ・評価・サウンド・一時停止 =====
-const NUM=['','one','two','three','four','five','six','seven'];
-const TEN=['','ten','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety','one hundred'];
+const NUM=['','ワン','ツー','スリー','フォー','ファイブ','シックス','セブン'];
+const TEN=['','テン','トゥエンティ','サーティ','フォーティ','フィフティ','シックスティ','セブンティ','エイティ','ナインティ','ハンドレッド'];
 const AU={ctx:null,fx:true,voice:true};
+const EN={'ワン':'one','ツー':'two','スリー':'three','フォー':'four','ファイブ':'five','シックス':'six','セブン':'seven','ライト':'right','レフト':'left','テン':'ten','トゥエンティ':'twenty','サーティ':'thirty','フォーティ':'forty','フィフティ':'fifty','シックスティ':'sixty','セブンティ':'seventy','エイティ':'eighty','ナインティ':'ninety','ハンドレッド':'one hundred','ゴー':'go'};
+const toEn=t=>t.split(' ').map(w=>EN[w]||w).join(' ');
 function say(t){
   if(!AU.voice||!window.speechSynthesis||!t)return;
-  try{const u=new SpeechSynthesisUtterance(t);u.lang=/[ぁ-ん]/.test(t)?'ja-JP':'en-US';u.rate=1.5;u.pitch=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+  try{
+    const ss=speechSynthesis,vs=ss.getVoices(),jv=vs.find(x=>/^ja/i.test(x.lang)),ev=vs.find(x=>/^en/i.test(x.lang));
+    const kana=/[\u30a1-\u30f6]/.test(t),useEn=kana&&!jv;
+    const u=new SpeechSynthesisUtterance(useEn?toEn(t):t);
+    if(useEn){u.lang='en-US';if(ev)u.voice=ev}else{u.lang='ja-JP';if(jv)u.voice=jv}
+    u.rate=1.4;u.pitch=.9;u.volume=1;
+    const go=()=>{try{ss.resume();ss.speak(u)}catch(e){}};
+    if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,60)}else go();
+  }catch(e){}
 }
-function auInit(){
+function spUnlock(){
+  if(!window.speechSynthesis)return;
+  try{speechSynthesis.getVoices();const u=new SpeechSynthesisUtterance('　');u.volume=0;u.lang='ja-JP';speechSynthesis.speak(u)}catch(e){}
+}
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+function auInit(){spUnlock();
   if(AU.ctx){AU.ctx.resume();return}
   try{
     const c=AU.ctx=new(window.AudioContext||window.webkitAudioContext)();
@@ -409,7 +427,7 @@ function sfx(k){
 }
 // リーディングのタイミング評価: 道が消えるまでの時間(早すぎの限界)と、ブレーキ開始までの時間(遅すぎの限界)の間の位置で判定
 const LB=['早い','やや早い','ちょうど','やや遅い','遅い'],LC=['#ff6a4d','#ffb02e','#7dff9a','#ffb02e','#ff6a4d'];
-let RT=[0,0,0,0,0];
+let RT=[0,0,0,0,0],cdN=0;
 function pop(k){const e=$('rt');e.textContent=LB[k];e.style.color=LC[k];e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
 function rate(q){
   const sp=Math.max(v,3),tau=(q.s0-s)/sp,life=HOLD+FADE,P=q.prof;
@@ -590,3 +608,5 @@ build();requestAnimationFrame(loop);
 </script>
 </body>
 </html>
+
+</body></html>
