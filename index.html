@@ -168,6 +168,29 @@ h1 .hl{color:var(--acc)}
 .optw .tabs button{font-size:22px;padding:10px 8px}.optw .btn{font-size:20px}
 #stList{flex:1 1 auto;min-height:0}#stList .st{flex:1 1 0;min-height:86px}
 @media (max-height:720px){#opt{padding:18px 14px;gap:8px}#opt h2{font-size:32px}}
+
+/* cars */
+#cars{flex-direction:column;padding:40px 24px;gap:12px;overflow-y:auto;background:radial-gradient(110% 35% at 50% 0%,#1a2631 0%,transparent 70%),repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.018) 26px 28px),var(--bg)}
+#cars>*{flex-shrink:0}#cars h2{margin:0 0 8px;font-size:44px;font-family:var(--disp);font-weight:400;line-height:1.15;border-left:6px solid var(--acc);padding-left:12px}
+#carList{display:flex;flex-direction:column;gap:10px}
+.cr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px 12px;background:linear-gradient(135deg,#222e38,#182028);box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.cr.sel{border:2px solid var(--acc)}.cr .cv{width:46px;height:69px;flex:0 0 auto;display:block}.cr .ci{flex:1;min-width:0}
+.cn{font-size:19px;font-weight:700;margin-bottom:4px;color:#dfe6ea}.cn b{color:var(--acc);font-size:22px;letter-spacing:.06em;margin-right:8px}
+.sr{display:flex;align-items:center;gap:6px;font-size:14px;color:#aab6bf;margin-top:2px}.sr i{font-style:normal;width:72px;flex:0 0 auto}
+.b10{display:flex;gap:2px;flex:1}.b10 u{flex:1;height:8px;background:#2a3540;border-radius:2px}.b10 u.f{background:var(--acc)}.sr b{width:18px;text-align:right;font-size:15px;color:#dfe6ea}
+.cr.lock{opacity:.55;border-style:dashed;box-shadow:none;background:#12181e}.ch{font-size:15px;line-height:1.5;color:#7b8892}
+.nu{margin:8px 0;padding:10px 12px;border:2px solid var(--acc);border-radius:12px;background:#1a1f14;display:flex;align-items:center;gap:12px}
+.nu svg{width:30px;height:45px;flex:0 0 auto}.nu b{display:block;color:var(--acc);font-family:var(--disp);font-weight:400;font-size:16px;letter-spacing:.03em}.nu span{font-size:18px;font-weight:800}
+@media (max-height:720px){#cars{padding:18px 14px;gap:8px}#cars h2{font-size:32px}.cr{padding:8px 10px}.cr .cv{width:36px;height:54px}.sr{font-size:12px}.sr i{width:62px}.cn{font-size:16px;margin-bottom:2px}.cn b{font-size:18px}}
+.sr i{width:86px;white-space:nowrap;font-size:13px}@media (max-height:720px){.sr i{width:76px;font-size:12px}}
+.st.lock{opacity:.5;border-style:dashed;border-left-style:dashed;background:#12181e;box-shadow:none}.st.lock b{color:#6b7882}
+.btn.sm{font-family:'Zen Kaku Gothic New','Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;padding:8px 0;background:transparent;border:1px solid #33424e;box-shadow:none;color:#9aa7b1}
+.btn.d{background:linear-gradient(180deg,#ff7a6b,#e0392b);color:#fff;box-shadow:0 4px 0 #8f1f16,0 10px 20px rgba(0,0,0,.4)}
+#cfm{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,7,10,.82);padding:24px;z-index:50}#cfm.on{display:flex}
+#cfm .card{width:100%;max-width:440px;background:linear-gradient(180deg,#18212a,#10161c);border:2px solid var(--acc);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+#cfm h3{margin:0;font-family:var(--disp);font-weight:400;font-size:28px}#cfm p{margin:0;font-size:18px;line-height:1.5;color:#c3ccd3}
+.st small{display:block;font-size:12px;color:var(--acc);font-weight:600;white-space:nowrap;line-height:1.3}
+.ch{color:#9aa7b1}.cr.lock{opacity:.75}
 </style>
 </head>
 <body>
@@ -183,6 +206,7 @@ h1 .hl{color:var(--acc)}
   <p class="sub">ノートをタップして、道を読め。早すぎれば道は消え、遅ければ止まれない。</p>
   <button class="btn" id="bStart">競技開始</button>
   <button class="btn g" id="bOpt">オプション</button>
+  <button class="btn g sm" id="bReset">データリセット</button>
   
 </div>
 
@@ -196,6 +220,12 @@ h1 .hl{color:var(--acc)}
   <h2>オプション</h2>
   <div class="optw" id="optBox"></div>
   <button class="btn g" id="bOBack" style="margin-top:auto">戻る</button>
+</div>
+
+<div id="cars" class="scr">
+  <h2>車両選択</h2>
+  <div id="carList"></div>
+  <button class="btn g" id="bCBack" style="margin-top:auto">戻る</button>
 </div>
 
 <div id="drivers" class="scr">
@@ -225,7 +255,7 @@ h1 .hl{color:var(--acc)}
   <div class="tp"><h4>遊び方</h4><p>実際のラリーでは、コ・ドライバーがペースノートを声に出して読み、ドライバーはその声を頼りに、道の形状をイメージしながら走行します。</p><p>このゲームでは、黄色く光っている文字をタップすると、先に続く道が現れます。順番にタップすることで、ラリーカーを走らせ続けることができます。</p></div>
   <div class="tp e"><h4>タップが早すぎると…</h4><p id="bLife"></p></div>
   <div class="tp l"><h4>タップが遅すぎると…</h4><p>ブレーキが間に合わず、コース外に落ちてしまいます。コーナーがきついほど減速が必要です。ラリーカーの車速に応じてタイミングを見極めましょう。</p></div>
-  <button class="btn" id="bGo">ドライバー選択へ</button>
+  <button class="btn" id="bGo">車両選択へ</button>
   <button class="btn g" id="bBBack">戻る</button>
 </div>
 
@@ -243,12 +273,13 @@ h1 .hl{color:var(--acc)}
 </div>
 
 </div>
+<div id="cfm"><div class="card"><h3>データをリセット</h3><p>車両の解禁状況、SS4の解禁状況、ランキングが消えます。元に戻せません。よろしいですか？</p><button class="btn d" id="cfY">リセットする</button><button class="btn g" id="cfN">キャンセル</button></div></div>
 <script>
 // ===== 調整用の定数 =====
 let HOLD=.8, FADE=1.2;          // タップ後、道が完全に見える秒数 / 消えていく秒数
-const VMAX=44.4, ACC=9.5;          // 最高速(m/s) / 加速
+let VMAX=44.4, ACC=9.5, VTOP=46;          // 最高速(m/s) / 加速
 const BRAKE=11.5, BRAKE_PLAN=10;
-const GRIP=11.5, PLAN=.88;   // 摩擦円の半径(m/s²): 横加速度と前後加速度の合成がこれを超えるとグリップ善失 / ブレーキ計画の余裕    // ブレーキ減速(常に一定・約1.2G) / 減速計画値(m/s²)
+let GRIP=11.5, BRK=11.5;const PLAN=.88;   // 摩擦円の半径(m/s²): 横加速度と前後加速度の合成がこれを超えるとグリップ善失 / ブレーキ計画の余裕    // ブレーキ減速(常に一定・約1.2G) / 減速計画値(m/s²)
 const LAT=8, SLIDE=4;              // 限界横加速度(約0.8G) / オーバースピード時の滑走減速(m/s²)
 const RAD=[0,20,30,32,50,80,130,220];            // 旋回半径(m) 1=きつい … 7=ほぼ直線
 const ANG=[0,150,110,85,60,42,28,16];            // 旋回角(度)
@@ -276,7 +307,7 @@ function mkProf(s0,s1,ap){
   const n=Math.round(ap-(s0-150)),P=new Float32Array(n+1),kq=x=>x>=s0&&x<s1?(KAP[Math.floor(x)]||0):0;
   let v=Math.min(VMAX,.97*Math.sqrt(GRIP/kq(ap)));P[n]=v;
   for(let j=n-1;j>=0;j--){
-    const k=kq(s0-150+j),a=PLAN*Math.sqrt(Math.max(0,GRIP*GRIP-Math.pow(v*v*k,2)));
+    const k=kq(s0-150+j),a=PLAN*BRK*Math.sqrt(Math.max(0,1-Math.pow(v*v*k/GRIP,2)));
     v=Math.sqrt(v*v+2*a);if(k>0)v=Math.min(v,.97*Math.sqrt(GRIP/k));v=Math.min(v,VMAX);P[j]=v;
   }
   return P;
@@ -323,7 +354,7 @@ function build(){
 // ===== 状態 =====
 let st='title',s,v,time,next,cdT,braking,dk,dyT,dq,ox,oy,oz,yaw,vy,vv,goT,fl,fd,info,finT,psi;
 function reset(){
-  build();s=START;v=0;time=0;next=0;cdT=0;$('fade').style.opacity=0;RT=[0,0,0,0,0];cdN=0;braking=false;ox=oy=oz=yaw=vy=0;goT=0;fl=false;fd=0;
+  build();s=START;v=0;time=0;next=0;cdT=-.7;$('fade').style.opacity=0;RT=[0,0,0,0,0];cdN=0;newSecret=false;braking=false;ox=oy=oz=yaw=vy=0;goT=0;fl=false;fd=0;
   $('ov').classList.remove('on');$('hint').textContent='';
   refreshNotes();
 }
@@ -348,7 +379,7 @@ function die(k,q){sfx(k==='crash'?'crash':'fall');
 }
 function update(dt){
   if(st==='count'){
-    cdT+=dt;const n=3-Math.floor(cdT);
+    cdT+=dt;if(cdT<0)return;const n=3-Math.floor(cdT);
     $('cd').textContent=n>0?n:'';if(n>0&&n!==cdN){cdN=n;sayT(['','いち','に','さん'][n],['','one','two','three'][n])}
     if(cdT>=3){st='run';goT=.8;$('cd').textContent='GO';sayT('ゴー','go');$('hint').textContent='最初のノートをタップ'}
     return;
@@ -362,9 +393,10 @@ function update(dt){
       {const j=s-(q.s0-150);if(j>=0)lim=Math.min(lim,q.prof[Math.min(q.prof.length-1,Math.ceil(j))])}
     }
     braking=v>lim+.01;
-    const kap=KAP[Math.floor(s)]||0,av=Math.sqrt(Math.max(0,GRIP*GRIP-Math.pow(v*v*kap,2)));
-    if(v>lim)v=Math.max(lim,v-av*dt);else v=Math.min(lim,v+Math.min(ACC*(1-v/46),av)*dt);
+    const kap=KAP[Math.floor(s)]||0,av=Math.sqrt(Math.max(0,1-Math.pow(v*v*kap/GRIP,2)));
+    if(v>lim)v=Math.max(lim,v-BRK*av*dt);else v=Math.min(lim,v+ACC*(1-v/VTOP)*av*dt);
     s+=v*dt;
+    if(ENDLESS&&!newSecret&&s-START>=10000&&unlockCar(4)){newSecret=true;toastMsg('NEW CAR UNLOCKED!')}
     for(const q of segs){
       if(!q.p&&q.t!==null&&q.fa===undefined&&s>=q.s0){q.fa=alphaOf(q);if(q.fa<=0){die('fade',q);return}}
       if(q.type==='c'&&q.t!==null&&s>=q.s0&&s<q.s1&&v*v*(KAP[Math.floor(s)]||0)>GRIP*1.03){die('crash',q);return}
@@ -416,9 +448,10 @@ function win(){
   st='over';if(ENDLESS){ovShow('走破!',distHtml(Math.max(0,Math.round(s-START))));return}let list=loadRank();const d=new Date(),e={t:time,d:`${d.getMonth()+1}/${d.getDate()}`};
   list.push(e);list.sort((a,b)=>a.t-b.t);const pos=list.indexOf(e)+1;list=list.slice(0,5);
   
-  ovShow(STAGES[stage].n+' 完走!',statsHtml());
+  let note='';if(STAGES[stage].n==='SS3'){const i=driver+1;if(unlockCar(i))note=unlockHtml(i)}
+  ovShow(STAGES[stage].n+' 完走!','<div class="why">フィニッシュ！</div>'+note);
 }
-let ENDLESS=false;
+let ENDLESS=false,newSecret=false;
 function genEndless(){
   const out=[],rnd=Math.random,gs=()=>(rnd()+rnd()+rnd()-1.5)*1.15;
   for(let i=0;i<400;i++){
@@ -433,11 +466,41 @@ function distHtml(dist){
   let list=loadDist();const prev=list[0]?list[0].m:0,dd=new Date(),e={m:dist,d:`${dd.getMonth()+1}/${dd.getDate()}`};
   if(dist>0){list.push(e);list.sort((a,b)=>b.m-a.m);list=list.slice(0,5);try{localStorage.setItem('codriver_dist_'+driver,JSON.stringify(list))}catch(x){}}
   const isNew=dist>0&&dist>prev;
-  return `<div class="prg"><span>走行距離</span><b>${dist} m</b></div>${isNew?'<div class="nr">NEW RECORD!</div>':''}<div class="rtc">${DRIVERS[driver].n} のベスト5</div><div class="rkl">${list.map((r,i)=>`<div class="${r===e?'me':''}"><span>${i+1}位</span><span>${r.m} m</span><span class="dt">${r.d}</span></div>`).join('')}</div>`;
+  return (newSecret?unlockHtml(4):'')+`<div class="prg"><span>走行距離</span><b>${dist} m</b></div>${isNew?'<div class="nr">NEW RECORD!</div>':''}<div class="rtc">${DRIVERS[driver].n} のベスト5</div><div class="rkl">${list.map((r,i)=>`<div class="${r===e?'me':''}"><span>${i+1}位</span><span>${r.m} m</span><span class="dt">${r.d}</span></div>`).join('')}</div>`;
 }
-function start(){auInit();ENDLESS=!!STAGES[stage].endless;$('g').classList.toggle('endless',ENDLESS);COURSE=ENDLESS?genEndless():STAGES[stage].c;HOLD=DRIVERS[driver].life*.4;FADE=DRIVERS[driver].life*.6;reset();st='count';scr('g');resize()}
+function start(){auInit();ENDLESS=!!STAGES[stage].endless;$('g').classList.toggle('endless',ENDLESS);COURSE=ENDLESS?genEndless():STAGES[stage].c;HOLD=DRIVERS[driver].life*.4;FADE=DRIVERS[driver].life*.6;applyCar();reset();st='count';scr('g');resize()}
+const CARS=[
+ {n:'BALANCE',name:'バランス型',p:5,b:5,h:5,col:[255,194,26],css:'#ffc21a'},
+ {n:'CORNER',name:'コーナリング型',p:4,b:6,h:7,col:[59,155,255],css:'#3b9bff',hint:'ベテランの若手とSS3を完走しよう'},
+ {n:'POWER',name:'パワー型',p:7,b:4,h:5,col:[255,77,61],css:'#ff4d3d',hint:'ベテランのおじさんとSS3を完走しよう'},
+ {n:'ELITE',name:'ハイスペック型',p:8,b:8,h:8,col:[61,220,132],css:'#3ddc84',hint:'初心者のおじさんとSS3を完走しよう'},
+ {n:'PHANTOM',name:'ファントム',p:10,b:10,h:10,col:[176,108,255],css:'#b06cff',secret:true}];
+let car=0;try{car=+(localStorage.getItem('codriver_car')||0)||0}catch(e){}
+function loadUnl(){try{const a=JSON.parse(localStorage.getItem('codriver_cars')||'[]');return CARS.map((c,i)=>i===0||a[i]===true)}catch(e){return CARS.map((c,i)=>i===0)}}
+function unlockCar(i){const u=loadUnl();if(u[i])return false;u[i]=true;try{localStorage.setItem('codriver_cars',JSON.stringify(u))}catch(e){}return true}
+function applyCar(){
+  const c=CARS[loadUnl()[car]?car:0],kp=.9+.02*c.p;
+  ACC=9.5*(.55+.09*c.p);VMAX=44.4*kp;VTOP=46*kp;
+  BRK=11.5*(.6+.08*c.b);GRIP=11.5*(.6+.08*c.h);
+  CAR=mkCar(c.col);
+}
+const carSvg=col=>`<svg viewBox="0 0 60 90" class="cv" aria-hidden="true"><rect x="3" y="14" width="10" height="20" rx="3" fill="#111"/><rect x="47" y="14" width="10" height="20" rx="3" fill="#111"/><rect x="3" y="58" width="10" height="20" rx="3" fill="#111"/><rect x="47" y="58" width="10" height="20" rx="3" fill="#111"/><rect x="10" y="4" width="40" height="82" rx="14" fill="${col}"/><rect x="16" y="32" width="28" height="24" rx="7" fill="#28343f"/><rect x="26" y="6" width="8" height="22" rx="3" fill="rgba(255,255,255,.28)"/></svg>`;
+const stat=(l,v)=>`<div class="sr"><i>${l}</i><div class="b10">${Array.from({length:10},(_,k)=>`<u class="${k<v?'f':''}"></u>`).join('')}</div><b>${v}</b></div>`;
+function unlockHtml(i){const c=CARS[i];return `<div class="nu">${carSvg(c.css)}<div><b>NEW CAR UNLOCKED</b><span>${c.name}　${c.p}/${c.b}/${c.h}</span></div></div>`}
+function toastMsg(t){const e=$('rt');e.textContent=t;e.style.color='#ffc21a';e.style.fontSize='30px';e.style.animationDuration='2.6s';e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
+function showCars(){
+  const u=loadUnl();if(!u[car])car=0;
+  $('carList').innerHTML=CARS.map((c,i)=>{
+    if(!u[i]&&c.secret)return '';
+    if(u[i])return `<button class="cr${i===car?' sel':''}" data-i="${i}">${carSvg(c.css)}<div class="ci"><div class="cn"><b>${c.n}</b>${c.name}</div>${stat('パワー',c.p)}${stat('ブレーキ',c.b)}${stat('ハンドリング',c.h)}</div></button>`;
+    return `<div class="cr lock">${carSvg('#3a444d')}<div class="ci"><div class="cn"><b>? ? ?</b></div><div class="ch">${c.hint}</div></div></div>`;
+  }).join('');
+  scr('cars');
+}
+$('carList').onclick=e=>{const b=e.target.closest('.cr:not(.lock)');if(b){car=+b.dataset.i;try{localStorage.setItem('codriver_car',car)}catch(x){}showDrivers()}};
+$('bCBack').onclick=()=>scr('brief');
 function showStages(){
-  $('stList').innerHTML=STAGES.map((g,i)=>{const bd=g.endless?(loadDist()[0]||{}).m:0,sub=g.endless?(bd?`ベスト ${bd} m`:'距離を競う'):`${g.c.split(' ').length}コーナー`;return `<button class="st" data-i="${i}"><b>${g.n}</b><span>${g.name}<br>${sub}　${'★'.repeat(g.lv)}</span></button>`}).join('');
+  $('stList').innerHTML=STAGES.map((g,i)=>{if(g.endless&&!loadUnl().slice(1,4).every(Boolean))return `<div class="st lock"><b>${g.n}</b><span>? ? ?<br>3台が揃うとき…</span></div>`;const bd=g.endless?(loadDist()[0]||{}).m:0,sub=g.endless?(bd?`ベスト ${bd} m`:'距離を競う'):`${g.c.split(' ').length}コーナー`;return `<button class="st" data-i="${i}"><b>${g.n}</b><span>${g.name}<br>${sub}　${'★'.repeat(g.lv)}${g.n==='SS3'&&!loadUnl()[driver+1]?'<small>完走で新しい車両が解禁</small>':''}</span></button>`}).join('');
   scr('stages');
 }
 function showBrief(){
@@ -446,8 +509,8 @@ function showBrief(){
   $('bLife').textContent='タップして道をドライバーに伝えたあと、ドライバーの記憶力によって3〜5秒後に道が消えてしまいます。ドライバーが覚えられるタイミングに合わせてタップしましょう。';
   scr('brief');
 }
-$('bGo').onclick=showDrivers;$('bBBack').onclick=()=>scr('title');
-$('stList').onclick=e=>{const b=e.target.closest('.st');if(b){stage=+b.dataset.i;start()}};
+$('bGo').onclick=showCars;$('bBBack').onclick=()=>scr('title');
+$('stList').onclick=e=>{const b=e.target.closest('.st');if(b&&!b.classList.contains('lock')){stage=+b.dataset.i;start()}};
 const SAY=['記憶力には自信ありますよ','記憶力は普通かなあ…','全然覚えられないよ、直前で言ってください'];
 const av=(suit,helm,face,extra='')=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#25303a"/><path d="M10 100Q12 72 50 70Q88 72 90 100Z" fill="${suit}"/><rect x="42" y="58" width="16" height="16" fill="#d9a584"/>${face}<path d="M28 44Q26 14 50 14Q74 14 72 44L67 41Q50 29 33 41Z" fill="${helm}"/>${extra}<circle cx="30" cy="48" r="5.5" fill="#1a2128"/><path d="M30 53Q32 64 43 64" stroke="#1a2128" stroke-width="2" fill="none"/><circle cx="44" cy="64" r="2.4" fill="#1a2128"/></svg>`;
 const ART=[
@@ -459,7 +522,7 @@ function showDrivers(){
   scr('drivers');
 }
 $('drList').onclick=e=>{const b=e.target.closest('.dr');if(b){driver=+b.dataset.i;showStages()}};
-$('bStart').onclick=showBrief;$('bSBack').onclick=showDrivers;$('bDBack').onclick=()=>scr('brief');
+$('bStart').onclick=showBrief;$('bSBack').onclick=showDrivers;$('bDBack').onclick=showCars;
 let rkD=1;
 function renderRank(){
   $('rkList').innerHTML=`<div class="tabs">${DRIVERS.map((d,i)=>`<button data-d="${i}" class="${i===rkD?'on':''}">${d.n}</button>`).join('')}</div>`+STAGES.map((g,k)=>{const l=loadRank(k,rkD);return `<h4>${g.n} ${g.name}</h4>`+(l.length?l.map((e,i)=>`<div class="rk"><span>${i+1}　${fmt(e.t)}</span><i>${e.d}</i></div>`).join(''):'<p class="sub">記録なし</p>')}).join('');
@@ -473,9 +536,9 @@ const NUMJ=['','いち','に','さん','よん','ご','ろく','なな'];
 const TENJ=['','じゅう','にじゅう','さんじゅう','よんじゅう','ごじゅう','ろくじゅう','ななじゅう','はちじゅう','きゅうじゅう','ひゃく'];
 const NUME=['','one','two','three','four','five','six','seven'];
 const TENE=['','and','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety','hundred'];
-const AU={ctx:null,fx:true,voice:true,vi:-1,lang:'ja',gender:'m'};
-try{const o=JSON.parse(localStorage.getItem('codriver_opt')||'{}');['fx','voice'].forEach(k=>{if(typeof o[k]==='boolean')AU[k]=o[k]});if(o.lang==='ja'||o.lang==='en')AU.lang=o.lang;if(o.gender==='m'||o.gender==='f')AU.gender=o.gender}catch(e){}
-function saveOpt(){try{localStorage.setItem('codriver_opt',JSON.stringify({fx:AU.fx,voice:AU.voice,lang:AU.lang,gender:AU.gender}))}catch(e){}}
+const AU={ctx:null,fx:true,voice:true,vi:-1,lang:'en',gender:'m'};
+try{const o=JSON.parse(localStorage.getItem('codriver_opt2')||'{}');['fx','voice'].forEach(k=>{if(typeof o[k]==='boolean')AU[k]=o[k]});if(o.lang==='ja'||o.lang==='en')AU.lang=o.lang;if(o.gender==='m'||o.gender==='f')AU.gender=o.gender}catch(e){}
+function saveOpt(){try{localStorage.setItem('codriver_opt2',JSON.stringify({fx:AU.fx,voice:AU.voice,lang:AU.lang,gender:AU.gender}))}catch(e){}}
 const GM={ja:/otoya|ichiro|takumi|hattori|\bmale\b|男|ja-jp-x-(jac|jad|jaa)/i,en:/david|mark|guy|daniel|alex|fred|george|james|ryan|aaron|arthur|oliver|rishi|\bmale\b|en-us-x-(iom|iol|tpd|iob)|en-gb-x-(rjs|gbd)/i};
 const GF={ja:/female|女|kyoko|haruka|nanami|ayumi|sayaka|o-ren|mizuki|emi|ja-jp-x-(htm|jab|afa)/i,en:/zira|samantha|karen|susan|hazel|victoria|moira|tessa|female|libby|sonia|jenny|aria|ava|allison|en-us-x-(sfg|tpc|tpf)|en-gb-x-(gba|gbb|fis)/i};
 function vlist(l){return window.speechSynthesis?speechSynthesis.getVoices().filter(x=>new RegExp('^'+l,'i').test(x.lang)):[]}
@@ -505,8 +568,7 @@ function optInner(){
   return `<div class="tabs"><button data-o="fx" class="${c(AU.fx)}">効果音 ${on(AU.fx)}</button><button data-o="voice" class="${c(AU.voice)}">読み上げ ${on(AU.voice)}</button></div>`
   +`<div class="optl">読み上げの言語</div><div class="tabs"><button data-o="lja" class="${c(AU.lang==='ja')}">日本語</button><button data-o="len" class="${c(AU.lang==='en')}">English</button></div>`
   +`<div class="optl">声の性別</div><div class="tabs"><button data-o="gm" class="${c(AU.gender==='m')}">男性</button><button data-o="gf" class="${c(AU.gender==='f')}">女性</button></div>`
-  +`<button class="btn g" data-o="vc">${voiceLabel()}</button>`
-  +`<div class="optn">${AU.lang==='ja'?'例: 「みぎご」「ごじゅう」「すぐ」':'例: "five right" "fifty" "and"(10m) "then"(すぐ)'}<br>声の種類は端末によって異なります。「声」のボタンで、ほかの声に切り替えられます。</div>`;
+  +`<div class="optn">${AU.lang==='ja'?'例: 「みぎご」「ごじゅう」「すぐ」':'例: "five right" "fifty" "and"(10m) "then"(すぐ)'}<br>声の種類は端末によって異なります。</div>`;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-o]');if(!b)return;
@@ -588,6 +650,29 @@ function pauseGame(){
   $('pM').onclick=()=>{st='title';$('ov').classList.remove('on');scr('title')};
 }
 $('bPause').onclick=pauseGame;
+(()=>{
+  const seq=[0,0,0,0,2,2,2];let pos=0,last=0;
+  $('title').querySelector('.strip').addEventListener('click',e=>{
+    const sp=e.target.closest('span');if(!sp)return;
+    const idx=[...sp.parentNode.children].indexOf(sp),now=Date.now();
+    if(now-last>1500)pos=0;last=now;
+    if(idx===seq[pos])pos++;else pos=idx===seq[0]?1:0;
+    if(pos===seq.length){
+      pos=0;try{localStorage.setItem('codriver_cars',JSON.stringify(CARS.map(()=>true)))}catch(x){}
+      try{navigator.vibrate&&navigator.vibrate(80)}catch(x){}
+      const sub=$('title').querySelector('.sub'),old=sub.textContent;sub.textContent='ALL UNLOCKED — 全車種とSS4が解禁されました';sub.style.color='#ffc21a';
+      setTimeout(()=>{sub.textContent=old;sub.style.color=''},3000);
+    }
+  });
+})();
+$('bReset').onclick=()=>$('cfm').classList.add('on');
+$('cfN').onclick=()=>$('cfm').classList.remove('on');
+$('cfY').onclick=()=>{
+  try{Object.keys(localStorage).filter(k=>/^codriver_(rank_|dist_|cars$|car$)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(x){}
+  car=0;$('cfm').classList.remove('on');
+  const sub=$('title').querySelector('.sub'),old=sub.textContent;sub.textContent='データをリセットしました';sub.style.color='#ffc21a';
+  setTimeout(()=>{sub.textContent=old;sub.style.color=''},2500);
+};
 $('bOpt').onclick=()=>{$('optBox').innerHTML=optInner();scr('opt')};$('bOBack').onclick=()=>scr('title');
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
 
@@ -635,7 +720,7 @@ function box(x0,x1,y0,y1,z0,z1,c){
   return[q([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],1),q([[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],.78),
     q([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],.68),q([[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],.55),q([[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]],.55)];
 }
-const CAR=[...box(-1,1,.3,1.1,-2.1,2.1,[255,194,26]),...box(-.85,.85,1.1,1.8,-1.2,.9,[40,52,64])];
+const mkCar=col=>[...box(-1,1,.3,1.1,-2.1,2.1,col),...box(-.85,.85,1.1,1.8,-1.2,.9,[40,52,64])];let CAR=mkCar([255,194,26]);
 function carPt(p){const co=Math.cos(yaw),si=Math.sin(yaw);return P(ox+p[0]*co+p[2]*si,oy+p[1],oz-p[0]*si+p[2]*co)}
 function drawCar(){
   if(oy>-1){const sh=[[-1.4,0,-2.4],[1.4,0,-2.4],[1.4,0,2.4],[-1.4,0,2.4]].map(carPt);
