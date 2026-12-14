@@ -160,6 +160,14 @@ h1 .hl{color:var(--acc)}
 #tm{font-size:34px;text-shadow:0 2px 12px #000;font-style:italic}
 .nr{margin-top:4px;color:var(--acc);font-family:var(--disp);font-size:20px;letter-spacing:.04em}
 .rkl{display:grid;gap:4px;margin-top:6px}.rkl div{display:flex;justify-content:space-between;gap:10px;font-size:18px;font-weight:800;background:#0d1217;border-radius:8px;padding:4px 10px}.rkl .me{outline:2px solid var(--acc)}.rkl .dt{color:var(--dim);font-weight:600}
+
+/* options + equal stage cards */
+#opt{flex-direction:column;padding:40px 24px;gap:12px;overflow-y:auto;background:radial-gradient(110% 35% at 50% 0%,#1a2631 0%,transparent 70%),repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.018) 26px 28px),var(--bg)}
+#opt>*{flex-shrink:0}#opt h2{margin:0 0 8px;font-size:44px;font-family:var(--disp);font-weight:400;line-height:1.15;border-left:6px solid var(--acc);padding-left:12px}
+.optw{display:flex;flex-direction:column;gap:10px}.optl{font-size:18px;font-weight:700;color:#aab6bf;margin-top:4px}.optn{font-size:15px;color:var(--dim);line-height:1.5}
+.optw .tabs button{font-size:22px;padding:10px 8px}.optw .btn{font-size:20px}
+#stList{flex:1 1 auto;min-height:0}#stList .st{flex:1 1 0;min-height:86px}
+@media (max-height:720px){#opt{padding:18px 14px;gap:8px}#opt h2{font-size:32px}}
 </style>
 </head>
 <body>
@@ -174,6 +182,7 @@ h1 .hl{color:var(--acc)}
   <h1>ペースノートを<br><span class="hl">読め！</span></h1>
   <p class="sub">ノートをタップして、道を読め。早すぎれば道は消え、遅ければ止まれない。</p>
   <button class="btn" id="bStart">競技開始</button>
+  <button class="btn g" id="bOpt">オプション</button>
   
 </div>
 
@@ -181,6 +190,12 @@ h1 .hl{color:var(--acc)}
   <h2>ランキング</h2>
   <div id="rkList"></div>
   <button class="btn g" id="bBack" style="margin-top:auto">戻る</button>
+</div>
+
+<div id="opt" class="scr">
+  <h2>オプション</h2>
+  <div class="optw" id="optBox"></div>
+  <button class="btn g" id="bOBack" style="margin-top:auto">戻る</button>
 </div>
 
 <div id="drivers" class="scr">
@@ -275,10 +290,10 @@ function build(){
     let s0=X.length-1;
     let k0=0;{const n=Math.round(RAD[g]*ANG[g]*Math.PI/180),ws=[];let sw=0;for(let i=0;i<n;i++){const w=Math.sin(Math.PI*(i+.5)/n);ws.push(w);sw+=w}k0=ANG[g]*Math.PI/180/sw;for(let i=0;i<n;i++){KAP[X.length-1]=k0*ws[i];add(1,dir*k0*ws[i])}}
     {const s1=X.length-1,ap=(s0+s1)/2,A=2.4*(1-(g-1)*.11);segs.push({type:'c',g,dir,vc:Math.sqrt(GRIP/k0),k0,s0,s1,ap,A,t:null,prof:mkProf(s0,s1,ap)})}
-    toks.push({c:1,say:`${NUM[g]} ${dir>0?'ライト':'レフト'}`,h:`${g}<b class="${m[2]}">${m[2]}</b>`});
+    toks.push({c:1,ja:`${dir>0?'みぎ':'ひだり'}${NUMJ[g]}`,en:`${NUME[g]} ${dir>0?'right':'left'}`,h:`${g}<b class="${m[2]}">${m[2]}</b>`});
     s0=X.length-1;add(L,0);
     segs.push({type:'s',s0,s1:X.length-1,t:null});
-    toks.push({c:0,say:L===5?'すぐ':TEN[L/10],h:L===5?'すぐ':L});
+    toks.push({c:0,ja:L===5?'すぐ':TENJ[L/10],en:L===5?'then':TENE[L/10],h:L===5?'すぐ':L});
   }
   fin=X.length-1;add(160,0);segs.push({type:'s',s0:fin,s1:X.length-1,p:true,t:0,ro:1});total=X.length-1;
   // ライン取り: 各コーナーの中間点(エイペックス)でイン、直線の真ん中でアウト。次のコーナーとの向き・距離で決める
@@ -321,7 +336,7 @@ function refreshNotes(){
 $('rows').addEventListener('pointerdown',e=>{
   const b=e.target.closest('.tk');if(!b||st!=='run')return;
   const i=+b.dataset.i;
-  if(i===next){segs[i+1].t=time;if(toks[i].c)rate(segs[i+1]);say(toks[i].say);next++;$('hint').textContent='';refreshNotes()}
+  if(i===next){segs[i+1].t=time;if(toks[i].c)rate(segs[i+1]);sayT(toks[i].ja,toks[i].en);next++;$('hint').textContent='';refreshNotes()}
   else if(i>next){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}
 });
 
@@ -334,8 +349,8 @@ function die(k,q){sfx(k==='crash'?'crash':'fall');
 function update(dt){
   if(st==='count'){
     cdT+=dt;const n=3-Math.floor(cdT);
-    $('cd').textContent=n>0?n:'';if(n>0&&n!==cdN){cdN=n;say(['','ワン','ツー','スリー'][n])}
-    if(cdT>=3){st='run';goT=.8;$('cd').textContent='GO';say('ゴー');$('hint').textContent='最初のノートをタップ'}
+    $('cd').textContent=n>0?n:'';if(n>0&&n!==cdN){cdN=n;sayT(['','いち','に','さん'][n],['','one','two','three'][n])}
+    if(cdT>=3){st='run';goT=.8;$('cd').textContent='GO';sayT('ゴー','go');$('hint').textContent='最初のノートをタップ'}
     return;
   }
   if(goT>0){goT-=dt;if(goT<=0)$('cd').textContent=''}
@@ -454,27 +469,57 @@ $('rkList').onclick=e=>{const b=e.target.closest('[data-d]');if(b){rkD=+b.datase
 $('bBack').onclick=()=>scr('title');
 
 // ===== 読み上げ・評価・サウンド・一時停止 =====
-const NUM=['','ワン','ツー','スリー','フォー','ファイブ','シックス','セブン'];
-const TEN=['','テン','トゥエンティ','サーティ','フォーティ','フィフティ','シックスティ','セブンティ','エイティ','ナインティ','ハンドレッド'];
-const AU={ctx:null,fx:true,voice:true,vi:-1};
-const MALE=/otoya|ichiro|takumi|hattori|male|男|jp-x-(jac|jad|jaa)|ja-jp-x-ja[cd]/i,FEM=/female|女|kyoko|haruka|nanami|ayumi|sayaka|o-ren|mizuki|emi|ja-jp-x-(htm|jab|afa)/i;
-function jaList(){return speechSynthesis.getVoices().filter(x=>/^ja/i.test(x.lang))}
-function pickJa(){const ja=jaList();if(!ja.length)return null;if(AU.vi>=0&&ja[AU.vi])return ja[AU.vi];return ja.find(x=>MALE.test(x.name))||ja.find(x=>!FEM.test(x.name))||ja[0]}
-function voiceLabel(){if(AU.vi<0)return '声: 自動(男性優先)';const v=jaList()[AU.vi];return '声: '+(v?v.name:'自動')}
-const EN={'ワン':'one','ツー':'two','スリー':'three','フォー':'four','ファイブ':'five','シックス':'six','セブン':'seven','ライト':'right','レフト':'left','テン':'ten','トゥエンティ':'twenty','サーティ':'thirty','フォーティ':'forty','フィフティ':'fifty','シックスティ':'sixty','セブンティ':'seventy','エイティ':'eighty','ナインティ':'ninety','ハンドレッド':'one hundred','ゴー':'go'};
-const toEn=t=>t.split(' ').map(w=>EN[w]||w).join(' ');
-function say(t){
+const NUMJ=['','いち','に','さん','よん','ご','ろく','なな'];
+const TENJ=['','じゅう','にじゅう','さんじゅう','よんじゅう','ごじゅう','ろくじゅう','ななじゅう','はちじゅう','きゅうじゅう','ひゃく'];
+const NUME=['','one','two','three','four','five','six','seven'];
+const TENE=['','and','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety','hundred'];
+const AU={ctx:null,fx:true,voice:true,vi:-1,lang:'ja',gender:'m'};
+try{const o=JSON.parse(localStorage.getItem('codriver_opt')||'{}');['fx','voice'].forEach(k=>{if(typeof o[k]==='boolean')AU[k]=o[k]});if(o.lang==='ja'||o.lang==='en')AU.lang=o.lang;if(o.gender==='m'||o.gender==='f')AU.gender=o.gender}catch(e){}
+function saveOpt(){try{localStorage.setItem('codriver_opt',JSON.stringify({fx:AU.fx,voice:AU.voice,lang:AU.lang,gender:AU.gender}))}catch(e){}}
+const GM={ja:/otoya|ichiro|takumi|hattori|\bmale\b|男|ja-jp-x-(jac|jad|jaa)/i,en:/david|mark|guy|daniel|alex|fred|george|james|ryan|aaron|arthur|oliver|rishi|\bmale\b|en-us-x-(iom|iol|tpd|iob)|en-gb-x-(rjs|gbd)/i};
+const GF={ja:/female|女|kyoko|haruka|nanami|ayumi|sayaka|o-ren|mizuki|emi|ja-jp-x-(htm|jab|afa)/i,en:/zira|samantha|karen|susan|hazel|victoria|moira|tessa|female|libby|sonia|jenny|aria|ava|allison|en-us-x-(sfg|tpc|tpf)|en-gb-x-(gba|gbb|fis)/i};
+function vlist(l){return window.speechSynthesis?speechSynthesis.getVoices().filter(x=>new RegExp('^'+l,'i').test(x.lang)):[]}
+function pickV(l){
+  const ls=vlist(l);if(!ls.length)return null;if(AU.vi>=0&&ls[AU.vi])return ls[AU.vi];
+  const want=(AU.gender==='m'?GM:GF)[l],other=(AU.gender==='m'?GF:GM)[l];
+  return ls.find(x=>want.test(x.name))||ls.find(x=>!other.test(x.name))||ls[0];
+}
+function voiceLabel(){
+  if(AU.vi<0)return '声: 自動('+(AU.gender==='m'?'男性':'女性')+'優先)';
+  const v=vlist(AU.lang)[AU.vi];return '声: '+(v?v.name:'自動');
+}
+function say(t,l){
   if(!AU.voice||!window.speechSynthesis||!t)return;
+  l=l||AU.lang;
   try{
-    const ss=speechSynthesis,vs=ss.getVoices(),jv=pickJa(),ev=vs.find(x=>/^en/i.test(x.lang));
-    const kana=/[\u30a1-\u30f6]/.test(t),useEn=kana&&!jv;
-    const u=new SpeechSynthesisUtterance(useEn?toEn(t):t.replace(/ /g,''));
-    if(useEn){u.lang='en-US';if(ev)u.voice=ev}else{u.lang='ja-JP';if(jv)u.voice=jv}
-    u.rate=1.25;u.pitch=(!useEn&&jv&&MALE.test(jv.name))?1:.7;u.volume=1;
+    const ss=speechSynthesis,v=pickV(l),u=new SpeechSynthesisUtterance(t),want=(AU.gender==='m'?GM:GF)[l];
+    u.lang=l==='en'?'en-US':'ja-JP';if(v)u.voice=v;
+    u.rate=l==='en'?1.1:1.25;u.pitch=(AU.vi>=0||(v&&want.test(v.name)))?1:(AU.gender==='m'?.75:1.2);u.volume=1;
     const go=()=>{try{ss.resume();ss.speak(u)}catch(e){}};
     if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,60)}else go();
   }catch(e){}
 }
+function sayT(ja,en){if(AU.lang==='en')say(en,'en');else say(ja,'ja')}
+function optInner(){
+  const on=x=>x?'ON':'OFF',c=x=>x?'on':'';
+  return `<div class="tabs"><button data-o="fx" class="${c(AU.fx)}">効果音 ${on(AU.fx)}</button><button data-o="voice" class="${c(AU.voice)}">読み上げ ${on(AU.voice)}</button></div>`
+  +`<div class="optl">読み上げの言語</div><div class="tabs"><button data-o="lja" class="${c(AU.lang==='ja')}">日本語</button><button data-o="len" class="${c(AU.lang==='en')}">English</button></div>`
+  +`<div class="optl">声の性別</div><div class="tabs"><button data-o="gm" class="${c(AU.gender==='m')}">男性</button><button data-o="gf" class="${c(AU.gender==='f')}">女性</button></div>`
+  +`<button class="btn g" data-o="vc">${voiceLabel()}</button>`
+  +`<div class="optn">${AU.lang==='ja'?'例: 「みぎご」「ごじゅう」「すぐ」':'例: "five right" "fifty" "and"(10m) "then"(すぐ)'}<br>声の種類は端末によって異なります。「声」のボタンで、ほかの声に切り替えられます。</div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-o]');if(!b)return;
+  const o=b.dataset.o;let sample=false;
+  if(o==='fx')AU.fx=!AU.fx;
+  else if(o==='voice')AU.voice=!AU.voice;
+  else if(o==='lja'||o==='len'){AU.lang=o==='lja'?'ja':'en';AU.vi=-1;sample=true}
+  else if(o==='gm'||o==='gf'){AU.gender=o==='gm'?'m':'f';AU.vi=-1;sample=true}
+  else if(o==='vc'){const n=vlist(AU.lang).length;if(!n){b.textContent='この言語の声が見つかりません';return}AU.vi=AU.vi+1>=n?-1:AU.vi+1;sample=true}
+  saveOpt();
+  const w=b.closest('.optw');if(w)w.innerHTML=optInner();
+  if(sample){const ov=AU.voice;AU.voice=true;sayT('みぎご','five right');AU.voice=ov}
+});
 function spUnlock(){
   if(!window.speechSynthesis)return;
   try{speechSynthesis.getVoices();const u=new SpeechSynthesisUtterance('　');u.volume=0;u.lang='ja-JP';speechSynthesis.speak(u)}catch(e){}
@@ -535,23 +580,15 @@ function pauseGame(){
   if(st!=='run'&&st!=='count')return;
   pst=st;st='pause';if(window.speechSynthesis)speechSynthesis.cancel();
   const on=x=>x?'ON':'OFF';
-  $('ov').querySelector('.card').innerHTML=`<h3>一時停止</h3><button class="btn" id="pR">再開</button><button class="btn g" id="pT">最初からやり直す</button><button class="btn g" id="pS">ステージ選択へ</button><button class="btn g" id="pM">タイトルへ</button><div class="tabs"><button id="tgF" class="${AU.fx?'on':''}">効果音 ${on(AU.fx)}</button><button id="tgV" class="${AU.voice?'on':''}">読み上げ ${on(AU.voice)}</button></div><button class="btn g" id="tgS">${voiceLabel()}</button>`;
+  $('ov').querySelector('.card').innerHTML=`<h3>一時停止</h3><button class="btn" id="pR">再開</button><button class="btn g" id="pT">最初からやり直す</button><button class="btn g" id="pS">ステージ選択へ</button><button class="btn g" id="pM">タイトルへ</button><div class="optw">${optInner()}</div>`;
   $('ov').classList.add('on');
   $('pR').onclick=()=>{st=pst;$('ov').classList.remove('on')};
   $('pT').onclick=start;
   $('pS').onclick=()=>{st='title';$('ov').classList.remove('on');showStages()};
   $('pM').onclick=()=>{st='title';$('ov').classList.remove('on');scr('title')};
-  $('tgF').onclick=e=>{AU.fx=!AU.fx;e.target.textContent='効果音 '+on(AU.fx);e.target.classList.toggle('on',AU.fx)};
-  $('tgV').onclick=e=>{AU.voice=!AU.voice;e.target.textContent='読み上げ '+on(AU.voice);e.target.classList.toggle('on',AU.voice)};
 }
-$('ov').addEventListener('click',e=>{
-  if(e.target.id!=='tgS')return;
-  const n=jaList().length;
-  if(!n){e.target.textContent='日本語の声がありません';return}
-  AU.vi=AU.vi+1>=n?-1:AU.vi+1;e.target.textContent=voiceLabel();
-  const o=AU.voice;AU.voice=true;say('フォー ライト');AU.voice=o;
-});
 $('bPause').onclick=pauseGame;
+$('bOpt').onclick=()=>{$('optBox').innerHTML=optInner();scr('opt')};$('bOBack').onclick=()=>scr('title');
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
 
 // ===== 描画 =====
