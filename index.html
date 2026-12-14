@@ -7,12 +7,12 @@
 <meta name="claude:search" content="ラリーのコ・ドライバーになって、ペースノートを読み上げるタイミングを競うモバイル向けブラウザゲーム。ノートの記号(2R、50など)をタップすると道が現れ、数秒で消える。早すぎても遅すぎても落ちる。ランキング付き。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
 :root{--bg:#07090c;--panel:#12181e;--ink:#eef2f5;--dim:#6b7882;--acc:#ffc21a;--r:#ff7a3d;--l:#46d3ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:'Barlow Condensed','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:'Barlow Condensed','Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #app{position:relative;height:100%;max-width:520px;margin:0 auto;overflow:hidden}
 .scr{position:absolute;inset:0;display:none}.scr.on{display:flex}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -45,7 +45,7 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:.95;font-weight:800;lett
 #brief{flex-direction:column;padding:26px 22px 24px;gap:12px;overflow-y:auto}#brief>*{flex-shrink:0}#brief h2{margin:0;font-size:38px}
 .bsel{font-size:20px;font-weight:600;color:var(--dim);margin-top:-6px}
 .ex{display:flex;justify-content:center;gap:28px;background:#fbfbf7;color:#111;border-radius:12px;padding:10px;font-size:58px;font-weight:800;line-height:1.1}.ex .t{padding:0 10px}.ex .c{background:#ffe45c;border-radius:6px}
-.how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.how li{font-size:19px;line-height:1.4;color:#c3ccd3}.how .hd{display:flex;gap:10px;align-items:baseline}.how b{font-size:30px;color:var(--acc)}.how u{text-decoration:none;font-size:22px;font-weight:800;color:#fff}
+.how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.how li{font-size:19px;line-height:1.4;color:#c3ccd3}.how .hd{display:flex;gap:10px;align-items:baseline}.how b{font-size:30px;color:var(--acc);white-space:nowrap;flex:0 0 auto}.how u{text-decoration:none;font-size:22px;font-weight:800;color:#fff}
 .tip{background:#1d262e;border-radius:12px;padding:10px 14px}.tip h4{margin:0 0 4px;font-size:25px;color:var(--acc)}.tip.bad h4{color:#ff7a5c}.tip p{margin:0;font-size:19px;line-height:1.4;color:#c3ccd3}
 #tm{display:none}
 #bPause{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:16px;font-weight:800;z-index:3}
@@ -60,6 +60,22 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:.95;font-weight:800;lett
 @media (max-height:720px){#drivers,#stages{padding:18px 14px;gap:8px}#drivers h2,#stages h2{font-size:32px;margin:0}#drList,#stList{gap:8px!important}.dr{padding:8px;gap:10px}.dr .av{flex-basis:64px}.dr .av svg{width:64px;height:64px}.bub{font-size:18px;padding:7px 10px;margin-bottom:5px}.bub::before{top:16px}.who{font-size:16px}.who b{font-size:20px}.mm{font-size:14px}.btn{font-size:26px;padding:10px 0}}
 .tk{white-space:nowrap}.tk.sg{font-size:clamp(17px,5.2vw,24px)}
 @media (max-height:900px){#ov .card{padding:14px;gap:8px}#ov h3{font-size:30px}.why{font-size:22px;padding:8px 10px}.why small{font-size:17px}.prg{margin-top:6px}.prg b{font-size:34px}.tipb{font-size:15px;margin-top:6px;padding:8px 10px}#ov .btn{font-size:24px;padding:9px 0}}
+#brief{padding:16px 16px 20px;gap:10px}#brief h2{font-size:30px}
+.bx{background:#fbfbf7;border-radius:12px;padding:10px 8px 8px}
+.bxr{display:flex;justify-content:center;gap:10px}
+.cl{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 10px 6px;border-radius:8px;color:#111}
+.cl.y{background:#ffe45c}.cl span{font-size:46px;font-weight:800;line-height:1.05}.cl i{font-style:normal;font-size:14px;font-weight:700;color:#555}
+.cl:last-child{margin-left:10px}
+.lgs{display:flex;flex-direction:column;gap:8px}
+.lg{display:flex;align-items:center;gap:12px;background:#1d262e;border-radius:12px;padding:10px 12px}
+.lg>b{flex:0 0 78px;text-align:center;font-size:26px;color:var(--acc);white-space:nowrap;line-height:1}
+.lg u{text-decoration:none;display:block;font-size:19px;font-weight:800;color:#fff}.lg p{margin:2px 0 0;font-size:15px;line-height:1.4;color:#aab6bf}
+.tp{background:#1d262e;border-left:5px solid var(--acc);border-radius:10px;padding:10px 12px}.tp.e{border-color:#ff9a3d}.tp.l{border-color:#ff5c4d}
+.tp h4{margin:0 0 4px;font-size:22px;color:var(--acc)}.tp.e h4{color:#ff9a3d}.tp.l h4{color:#ff6a5c}
+.tp p{margin:0 0 6px;font-size:16px;line-height:1.55;color:#c3ccd3}.tp p:last-child{margin:0}
+.bxr{gap:6px}.cl{min-width:0;padding:2px 12px}.cl span{font-size:40px}.cl:last-child{margin-left:0}
+.cl.c1{background:#ffb27a}.cl.c2{background:#8fe3ff}.cl.s{background:#e6e9ec}
+.bx svg{display:block;width:100%;height:auto;margin-top:8px;border-radius:10px;background:#12181e}
 .tabs{display:flex;gap:8px}.tabs button{flex:1;border:0;border-radius:10px;padding:8px;background:#1d262e;font-size:24px;font-weight:800}.tabs button.on{background:var(--acc);color:#14181c}
 .st{display:flex;justify-content:space-between;align-items:center;background:#1d262e;border:0;border-radius:12px;padding:14px 16px;text-align:left}.st b{font-size:40px;color:var(--acc)}.st span{font-size:22px;color:#c3ccd3;flex:1;margin-left:14px;line-height:1.2}.st i{font-style:normal;font-size:24px;font-weight:800}
 /* game */
@@ -93,6 +109,57 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:.95;font-weight:800;lett
 .tk.no{animation:no .25s}
 @keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){#rows{transition:none}.tk.no{animation:none}}
+
+/* ===== design polish ===== */
+:root{--disp:'Dela Gothic One','Zen Kaku Gothic New','Barlow Condensed',sans-serif}
+/* title */
+#title{background:radial-gradient(120% 60% at 75% 0%,#22313f 0%,transparent 62%),radial-gradient(90% 50% at 0% 100%,#2a2210 0%,transparent 60%),linear-gradient(180deg,#0c1218,#07090c)}
+#title::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;z-index:2;background:repeating-conic-gradient(#f2f2ee 0 25%,#14181c 0 50%) 0 0/16px 16px}
+#title::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.025) 22px 24px),radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(0,0,0,.6))}
+#title svg path:nth-child(2){animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-64}}
+#title>*:not(svg){z-index:1}
+.strip{gap:8px}.strip span{background:#fbfbf7;color:#111;box-shadow:0 3px 0 rgba(0,0,0,.45);transform:rotate(-2.5deg)}
+.strip span:nth-child(even){transform:rotate(2deg)}.strip b.R,.strip b.L{color:#111}
+h1{font-family:var(--disp);font-weight:400;transform:skewX(-6deg);transform-origin:left bottom;text-shadow:3px 3px 0 #000,0 0 28px rgba(255,194,26,.18)}
+h1::before{content:"CO-DRIVER RALLY GAME";display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;letter-spacing:.3em;color:var(--acc);margin-bottom:8px;text-shadow:none}
+h1 .hl{color:var(--acc)}
+.sub{color:#b4c0c9}
+/* buttons */
+.btn{font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:.04em;background:linear-gradient(180deg,#ffd24d,#ffb800);box-shadow:0 4px 0 #a87400,0 10px 20px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a87400,0 4px 10px rgba(0,0,0,.4)}
+.btn.g{background:linear-gradient(180deg,#26323c,#1b252d);border:1px solid #33424e;box-shadow:0 4px 0 #0c1116,0 10px 20px rgba(0,0,0,.35)}
+.btn.g:active{box-shadow:0 1px 0 #0c1116}
+#title .btn:not(.g)::after{content:" \25B6";font-size:.7em;vertical-align:.1em}
+/* sub screens */
+#rank,#stages,#drivers,#brief{background:radial-gradient(110% 35% at 50% 0%,#1a2631 0%,transparent 70%),repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.018) 26px 28px),var(--bg)}
+#rank h2,#stages h2,#drivers h2,#brief h2{font-family:var(--disp);font-weight:400;line-height:1.15;border-left:6px solid var(--acc);padding-left:12px;letter-spacing:.02em}
+.dr,.st,.lg,.tp,.tip{border:1px solid rgba(255,255,255,.07);box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.dr{background:linear-gradient(135deg,#222e38,#182028)}
+.st{background:linear-gradient(135deg,#222e38,#182028);border-left:5px solid var(--acc)}
+.st b{font-family:var(--disp);font-weight:400}
+.dr:active,.st:active{transform:scale(.985)}
+.who b{font-family:'Barlow Condensed',sans-serif;letter-spacing:.06em}
+/* game */
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 62%,transparent 52%,rgba(0,0,0,.5))}
+#spd{font-style:italic;transform:skewX(-8deg);transform-origin:left bottom;text-shadow:0 2px 14px #000}
+#cd{font-family:var(--disp);font-weight:400;text-shadow:0 0 40px rgba(255,194,26,.55),0 4px 0 #000}
+#hint{text-shadow:0 2px 8px #000}
+#notes{background-color:#fbfbf7;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(70,110,170,.07) 31px 32px);box-shadow:0 -12px 28px rgba(0,0,0,.55)}
+/* overlay */
+#ov{backdrop-filter:blur(3px)}
+#ov .card{background:linear-gradient(180deg,#18212a,#10161c);box-shadow:0 0 0 1px rgba(255,194,26,.25),0 24px 60px rgba(0,0,0,.65)}
+#ov h3{font-family:var(--disp);font-weight:400;letter-spacing:.02em}
+.why{background:linear-gradient(90deg,#1a1f14,#0d1217)}
+@media (prefers-reduced-motion:reduce){#title svg path:nth-child(2){animation:none}.btn{transition:none}}
+
+/* stage cards equal height, endless */
+.st{min-height:86px}.st b{font-size:clamp(28px,8.4vw,36px);flex:0 0 auto}
+.st span{font-size:clamp(15px,4.3vw,20px);white-space:nowrap;min-width:0;line-height:1.35}
+.endless #tm{display:block}.endless #pg{display:none}
+#tm{font-size:34px;text-shadow:0 2px 12px #000;font-style:italic}
+.nr{margin-top:4px;color:var(--acc);font-family:var(--disp);font-size:20px;letter-spacing:.04em}
+.rkl{display:grid;gap:4px;margin-top:6px}.rkl div{display:flex;justify-content:space-between;gap:10px;font-size:18px;font-weight:800;background:#0d1217;border-radius:8px;padding:4px 10px}.rkl .me{outline:2px solid var(--acc)}.rkl .dt{color:var(--dim);font-weight:600}
 </style>
 </head>
 <body>
@@ -100,11 +167,11 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:.95;font-weight:800;lett
 
 <div id="title" class="scr on">
   <svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path d="M-20 560 C 80 470, 330 500, 300 380 S 40 300, 130 190 S 330 120, 260 -20" fill="none" stroke="#2a323a" stroke-width="64" stroke-linecap="round"/>
-    <path d="M-20 560 C 80 470, 330 500, 300 380 S 40 300, 130 190 S 330 120, 260 -20" fill="none" stroke="#586470" stroke-width="3" stroke-dasharray="14 18"/>
+    <path d="M-30 620 C 110 540, 340 530, 296 410 C 252 290, 56 300, 112 182 C 160 60, 340 110, 300 -50" fill="none" stroke="#2a323a" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-30 620 C 110 540, 340 530, 296 410 C 252 290, 56 300, 112 182 C 160 60, 340 110, 300 -50" fill="none" stroke="#586470" stroke-width="3" stroke-dasharray="14 18"/>
   </svg>
   <div class="strip"><span>4<b class="R">R</b></span><span>50</span><span>3<b class="L">L</b></span><span>すぐ</span></div>
-  <h1>ペースノートを<br>読め！</h1>
+  <h1>ペースノートを<br><span class="hl">読め！</span></h1>
   <p class="sub">ノートをタップして、道を読め。早すぎれば道は消え、遅ければ止まれない。</p>
   <button class="btn" id="bStart">競技開始</button>
   
@@ -130,16 +197,19 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:.95;font-weight:800;lett
 
 <div id="brief" class="scr">
   <h2>ペースノートの読み方</h2>
-  <div id="bSel" class="bsel"></div>
-  <div class="ex"><span class="t c">4R</span><span class="t">50</span></div>
-  <ul class="how">
-    <li><div class="hd"><b>1〜7</b><u>コーナーのきつさ</u></div><span>数字が小さいほどコーナーがきつく、大きいほどコーナーは緩い</span></li>
-    <li><div class="hd"><b>R または L</b><u>コーナーの向き</u></div><span>Rは右コーナー(Right)、Lは左コーナー(Left)</span></li>
-    <li><div class="hd"><b>50など</b><u>コーナーを抜けた後の直線の長さ</u></div><span>5mのときのみ「すぐ」と表記</span></li>
-  </ul>
-  <div class="tip"><h4>遊び方</h4><p>光っている記号を順番にタップすると、その先の道が現れます。記号は順番どおり、1回だけタップできます。ドライバーは言われた道を頭の中に思い描いて走ります。</p></div>
-  <div class="tip bad"><h4>タップが早すぎると…</h4><p id="bLife"></p></div>
-  <div class="tip bad"><h4>タップが遅すぎると…</h4><p>ブレーキが間に合わず、曲がりきれずにコースアウトします。道の先が無いまま走ってしまうと、道の端から落ちます。直線が長いほど速度が乗るので、100mのあとは特に早めに。</p></div>
+  <div id="bSel" hidden></div>
+  <div class="bx">
+    <div class="bxr"><div class="cl y c1"><span>3R</span></div><div class="cl s"><span>20</span></div><div class="cl y c2"><span>4L</span></div><div class="cl s"><span>30</span></div></div>
+    <svg viewBox="0 0 320 250" role="img" aria-label="3R 20 4L 30 で作られる道"><path d="M65.8 216.0 L65.8 214.2 L65.8 212.3 L65.8 210.5 L65.8 208.6 L65.8 206.8 L65.8 205.0 L65.8 203.1 L65.8 201.3 L65.8 199.4 L65.8 197.6" fill="none" stroke="#242d35" stroke-width="26" stroke-linejoin="round"/><path d="M65.8 197.6 L65.9 195.8 L66.0 193.9 L66.1 192.1 L66.4 190.3 L66.7 188.5 L67.0 186.6 L67.4 184.9 L67.9 183.1 L68.4 181.3 L69.0 179.6 L69.6 177.8 L70.3 176.1 L71.0 174.4 L71.8 172.8 L72.6 171.1 L73.5 169.5 L74.5 167.9 L75.4 166.4 L76.5 164.9 L77.6 163.4 L78.7 161.9 L79.9 160.5 L81.1 159.1 L82.4 157.8 L83.7 156.5 L85.0 155.3 L86.4 154.0 L87.8 152.9 L89.3 151.8 L90.8 150.7 L92.3 149.7 L93.9 148.7 L95.5 147.7 L97.1 146.9 L98.7 146.0 L100.4 145.3 L102.1 144.5 L103.8 143.9 L105.5 143.3 L107.3 142.7 L109.0 142.2 L110.8 141.8 L112.6 141.4 L114.4 141.0 L116.3 140.8 L118.1 140.5 L119.9 140.4" fill="none" stroke="#242d35" stroke-width="26" stroke-linejoin="round"/><path d="M119.9 140.4 L121.7 140.2 L123.6 140.1 L125.4 139.9 L127.2 139.7 L129.1 139.6 L130.9 139.4 L132.7 139.3 L134.6 139.1 L136.4 138.9 L138.2 138.8 L140.1 138.6 L141.9 138.5 L143.7 138.3 L145.6 138.1 L147.4 138.0 L149.2 137.8 L151.1 137.7 L152.9 137.5 L154.7 137.3 L156.6 137.2" fill="none" stroke="#242d35" stroke-width="26" stroke-linejoin="round"/><path d="M156.6 137.2 L158.4 137.0 L160.2 136.7 L162.0 136.5 L163.9 136.2 L165.7 135.8 L167.5 135.4 L169.3 135.0 L171.0 134.6 L172.8 134.1 L174.6 133.6 L176.3 133.0 L178.1 132.4 L179.8 131.8 L181.5 131.1 L183.2 130.4 L184.9 129.7 L186.6 128.9 L188.2 128.1 L189.9 127.3 L191.5 126.4 L193.1 125.5 L194.7 124.6 L196.3 123.6 L197.8 122.6 L199.3 121.6 L200.8 120.6 L202.3 119.5 L203.8 118.4 L205.2 117.2 L206.7 116.0 L208.0 114.8 L209.4 113.6 L210.8 112.3 L212.1 111.1 L213.4 109.8 L214.6 108.4 L215.9 107.1 L217.1 105.7 L218.3 104.3 L219.4 102.8 L220.5 101.4 L221.6 99.9 L222.7 98.4 L223.7 96.9 L224.7 95.3 L225.7 93.8 L226.7 92.2 L227.6 90.6 L228.4 89.0 L229.3 87.3 L230.1 85.7 L230.9 84.0" fill="none" stroke="#242d35" stroke-width="26" stroke-linejoin="round"/><path d="M230.9 84.0 L231.7 82.4 L232.4 80.7 L233.2 79.0 L234.0 77.4 L234.8 75.7 L235.5 74.0 L236.3 72.4 L237.1 70.7 L237.9 69.0 L238.7 67.3 L239.4 65.7 L240.2 64.0 L241.0 62.3 L241.8 60.7 L242.5 59.0 L243.3 57.3 L244.1 55.7 L244.9 54.0 L245.7 52.3 L246.4 50.7 L247.2 49.0 L248.0 47.3 L248.8 45.7 L249.5 44.0 L250.3 42.3 L251.1 40.7 L251.9 39.0 L252.6 37.3 L253.4 35.7 L254.2 34.0" fill="none" stroke="#242d35" stroke-width="26" stroke-linejoin="round"/><path d="M65.8 216.0 L65.8 214.2 L65.8 212.3 L65.8 210.5 L65.8 208.6 L65.8 206.8 L65.8 205.0 L65.8 203.1 L65.8 201.3 L65.8 199.4 L65.8 197.6" fill="none" stroke="#3b444c" stroke-width="18" stroke-linejoin="round"/><path d="M65.8 197.6 L65.9 195.8 L66.0 193.9 L66.1 192.1 L66.4 190.3 L66.7 188.5 L67.0 186.6 L67.4 184.9 L67.9 183.1 L68.4 181.3 L69.0 179.6 L69.6 177.8 L70.3 176.1 L71.0 174.4 L71.8 172.8 L72.6 171.1 L73.5 169.5 L74.5 167.9 L75.4 166.4 L76.5 164.9 L77.6 163.4 L78.7 161.9 L79.9 160.5 L81.1 159.1 L82.4 157.8 L83.7 156.5 L85.0 155.3 L86.4 154.0 L87.8 152.9 L89.3 151.8 L90.8 150.7 L92.3 149.7 L93.9 148.7 L95.5 147.7 L97.1 146.9 L98.7 146.0 L100.4 145.3 L102.1 144.5 L103.8 143.9 L105.5 143.3 L107.3 142.7 L109.0 142.2 L110.8 141.8 L112.6 141.4 L114.4 141.0 L116.3 140.8 L118.1 140.5 L119.9 140.4" fill="none" stroke="#ff9a55" stroke-width="18" stroke-linejoin="round"/><path d="M119.9 140.4 L121.7 140.2 L123.6 140.1 L125.4 139.9 L127.2 139.7 L129.1 139.6 L130.9 139.4 L132.7 139.3 L134.6 139.1 L136.4 138.9 L138.2 138.8 L140.1 138.6 L141.9 138.5 L143.7 138.3 L145.6 138.1 L147.4 138.0 L149.2 137.8 L151.1 137.7 L152.9 137.5 L154.7 137.3 L156.6 137.2" fill="none" stroke="#7d8c99" stroke-width="18" stroke-linejoin="round"/><path d="M156.6 137.2 L158.4 137.0 L160.2 136.7 L162.0 136.5 L163.9 136.2 L165.7 135.8 L167.5 135.4 L169.3 135.0 L171.0 134.6 L172.8 134.1 L174.6 133.6 L176.3 133.0 L178.1 132.4 L179.8 131.8 L181.5 131.1 L183.2 130.4 L184.9 129.7 L186.6 128.9 L188.2 128.1 L189.9 127.3 L191.5 126.4 L193.1 125.5 L194.7 124.6 L196.3 123.6 L197.8 122.6 L199.3 121.6 L200.8 120.6 L202.3 119.5 L203.8 118.4 L205.2 117.2 L206.7 116.0 L208.0 114.8 L209.4 113.6 L210.8 112.3 L212.1 111.1 L213.4 109.8 L214.6 108.4 L215.9 107.1 L217.1 105.7 L218.3 104.3 L219.4 102.8 L220.5 101.4 L221.6 99.9 L222.7 98.4 L223.7 96.9 L224.7 95.3 L225.7 93.8 L226.7 92.2 L227.6 90.6 L228.4 89.0 L229.3 87.3 L230.1 85.7 L230.9 84.0" fill="none" stroke="#46d3ff" stroke-width="18" stroke-linejoin="round"/><path d="M230.9 84.0 L231.7 82.4 L232.4 80.7 L233.2 79.0 L234.0 77.4 L234.8 75.7 L235.5 74.0 L236.3 72.4 L237.1 70.7 L237.9 69.0 L238.7 67.3 L239.4 65.7 L240.2 64.0 L241.0 62.3 L241.8 60.7 L242.5 59.0 L243.3 57.3 L244.1 55.7 L244.9 54.0 L245.7 52.3 L246.4 50.7 L247.2 49.0 L248.0 47.3 L248.8 45.7 L249.5 44.0 L250.3 42.3 L251.1 40.7 L251.9 39.0 L252.6 37.3 L253.4 35.7 L254.2 34.0" fill="none" stroke="#7d8c99" stroke-width="18" stroke-linejoin="round"/><polygon points="27.2,174.7 24.8,160.9 82.4,157.8" fill="#fbfbf7"/><circle cx="82.4" cy="157.8" r="3" fill="#fbfbf7" stroke="#14181c" stroke-width="1"/><rect x="5.0" y="153.8" width="42" height="28" rx="9" fill="#fbfbf7"/><text x="26.0" y="174.8" text-anchor="middle" font-size="21" font-weight="800" fill="#111" font-family="Barlow Condensed,sans-serif">3R</text><polygon points="147.2,190.5 133.2,191.0 138.2,138.8" fill="#fbfbf7"/><circle cx="138.2" cy="138.8" r="3" fill="#fbfbf7" stroke="#14181c" stroke-width="1"/><rect x="119.2" y="176.8" width="42" height="28" rx="9" fill="#fbfbf7"/><text x="140.2" y="197.8" text-anchor="middle" font-size="21" font-weight="800" fill="#111" font-family="Barlow Condensed,sans-serif">20</text><polygon points="263.2,161.1 254.5,172.0 200.8,120.6" fill="#fbfbf7"/><circle cx="200.8" cy="120.6" r="3" fill="#fbfbf7" stroke="#14181c" stroke-width="1"/><rect x="237.8" y="152.6" width="42" height="28" rx="9" fill="#fbfbf7"/><text x="258.8" y="173.6" text-anchor="middle" font-size="21" font-weight="800" fill="#111" font-family="Barlow Condensed,sans-serif">4L</text><polygon points="175.9,60.0 177.2,46.0 242.5,59.0" fill="#fbfbf7"/><circle cx="242.5" cy="59.0" r="3" fill="#fbfbf7" stroke="#14181c" stroke-width="1"/><rect x="155.5" y="39.0" width="42" height="28" rx="9" fill="#fbfbf7"/><text x="176.5" y="60.0" text-anchor="middle" font-size="21" font-weight="800" fill="#111" font-family="Barlow Condensed,sans-serif">30</text><g transform="translate(65.8 216.0)"><path d="M0 -9 L8 8 L0 4 L-8 8 Z" fill="#ffc21a" stroke="#14181c" stroke-width="1.5"/></g></svg>
+  </div>
+  <div class="lgs">
+    <div class="lg"><b>1〜7</b><div><u>コーナーのきつさ</u><p>数字が小さいほどコーナーがきつく、大きいほどコーナーは緩い</p></div></div>
+    <div class="lg"><b>R / L</b><div><u>コーナーの向き</u><p>Rは右コーナー(Right)、Lは左コーナー(Left)</p></div></div>
+    <div class="lg"><b>50など</b><div><u>コーナーを抜けた後の直線の長さ</u><p>5mのときのみ「すぐ」と表記</p></div></div>
+  </div>
+  <div class="tp"><h4>遊び方</h4><p>実際のラリーでは、コ・ドライバーがペースノートを声に出して読み、ドライバーはその声を頼りに、道の形状をイメージしながら走行します。</p><p>このゲームでは、黄色く光っている文字をタップすると、先に続く道が現れます。順番にタップすることで、ラリーカーを走らせ続けることができます。</p></div>
+  <div class="tp e"><h4>タップが早すぎると…</h4><p id="bLife"></p></div>
+  <div class="tp l"><h4>タップが遅すぎると…</h4><p>ブレーキが間に合わず、コース外に落ちてしまいます。コーナーがきついほど減速が必要です。ラリーカーの車速に応じてタイミングを見極めましょう。</p></div>
   <button class="btn" id="bGo">ドライバー選択へ</button>
   <button class="btn g" id="bBBack">戻る</button>
 </div>
@@ -170,7 +240,8 @@ const VC=RAD.map(r=>Math.sqrt(LAT*r));           // 限界旋回速度 v=√(a·
 const STAGES=[
 {n:'SS1',name:'中速リズムの林道',lv:1,c:"4R50 5L30 3R70 4L50 6R30 5L50 4R70 3L30 5R50 6L70 4L30 3R50 5R70 4L50 6L30 5R50 3L70 4R30 5L50 6R70"},
 {n:'SS2',name:'高速ブレーキング峠',lv:2,c:"6R100 3L40 7R70 4L20 6L90 2R50 5R80 6L5 4R60 7L100 3R30 5L70 6R40 2L90 7R100 4L50 5R20 6L80 3R60 7L30 4L100 5R50 6R70 2L5 5L40"},
-{n:'SS3',name:'短い直線の山岳ツイスト',lv:3,c:"4R5 3L10 5R10 2L5 6R30 4L10 3R5 1L50 4R10 5L5 6R100 2L10 3R5 4L80 1R10 5L10 7R50 3L5 2R10 4L30 6L5 5R10 3L100 2R5 1L10 4R50 5L5 3R10 6L80 4R5 2L10 5R30 7L10 3R5 4L100"}];
+{n:'SS3',name:'短い直線の山岳ツイスト',lv:3,c:"4R5 3L10 5R10 2L5 6R30 4L10 3R5 1L50 4R10 5L5 6R100 2L10 3R5 4L80 1R10 5L10 7R50 3L5 2R10 4L30 6L5 5R10 3L100 2R5 1L10 4R50 5L5 3R10 6L80 4R5 2L10 5R30 7L10 3R5 4L100"},
+{n:'SS4',name:'エンドレス',lv:4,endless:true,c:''}];
 let COURSE=STAGES[0].c,stage=0,driver=1;
 const START=20;
 const DRIVERS=[
@@ -321,25 +392,42 @@ function ovShow(h,body,big){
   $('ov').classList.add('on');
   $('oA').onclick=start;$('oB').onclick=()=>{st='title';showStages()};
 }
-function over(){st='over';const m=MSG[dk],p=Math.min(100,Math.round(Math.min(s,fin)/fin*100));
+function over(){st='over';const m=MSG[dk];if(ENDLESS){ovShow(m[0],`<div class="why">${m[1]}<small>${m[2]}</small></div>`+distHtml(Math.max(0,Math.round(s-START)))+tipHtml());return}const p=Math.min(100,Math.round(Math.min(s,fin)/fin*100));
   ovShow(m[0],`<div class="why">${m[1]}<small>${m[2]}</small></div><div class="prg"><span>進行度</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div>`+statsHtml()+tipHtml())}
 function overOld(){st='over';const m=MSG[dk];ovShow(m[0],m[1]+(dk==='crash'?`<br>${info}`:'')+`<br>進行 ${Math.min(100,Math.round(Math.min(s,fin)/fin*100))}%`)}
 function loadRank(id=stage,d=driver){try{return JSON.parse(localStorage.getItem('codriver_rank_'+STAGES[id].n+'_'+d)||'[]')}catch(e){return[]}}
 function win(){
-  st='over';let list=loadRank();const d=new Date(),e={t:time,d:`${d.getMonth()+1}/${d.getDate()}`};
+  st='over';if(ENDLESS){ovShow('走破!',distHtml(Math.max(0,Math.round(s-START))));return}let list=loadRank();const d=new Date(),e={t:time,d:`${d.getMonth()+1}/${d.getDate()}`};
   list.push(e);list.sort((a,b)=>a.t-b.t);const pos=list.indexOf(e)+1;list=list.slice(0,5);
   
   ovShow(STAGES[stage].n+' 完走!',statsHtml());
 }
-function start(){auInit();COURSE=STAGES[stage].c;HOLD=DRIVERS[driver].life*.4;FADE=DRIVERS[driver].life*.6;reset();st='count';scr('g');resize()}
+let ENDLESS=false;
+function genEndless(){
+  const out=[],rnd=Math.random,gs=()=>(rnd()+rnd()+rnd()-1.5)*1.15;
+  for(let i=0;i<400;i++){
+    const d=Math.min(1,i/70),g=Math.max(1,Math.min(7,Math.round(5-3.2*d+gs()*2.2))),dir=rnd()<.5?'R':'L',r=rnd();
+    const L=r<.10+.12*d?5:r<.18+.12*d?100:10*Math.max(1,Math.round(1+rnd()*(8-4.5*d)));
+    out.push(g+dir+L);
+  }
+  return out.join(' ');
+}
+function loadDist(){try{return JSON.parse(localStorage.getItem('codriver_dist_'+driver)||'[]')}catch(e){return[]}}
+function distHtml(dist){
+  let list=loadDist();const prev=list[0]?list[0].m:0,dd=new Date(),e={m:dist,d:`${dd.getMonth()+1}/${dd.getDate()}`};
+  if(dist>0){list.push(e);list.sort((a,b)=>b.m-a.m);list=list.slice(0,5);try{localStorage.setItem('codriver_dist_'+driver,JSON.stringify(list))}catch(x){}}
+  const isNew=dist>0&&dist>prev;
+  return `<div class="prg"><span>走行距離</span><b>${dist} m</b></div>${isNew?'<div class="nr">NEW RECORD!</div>':''}<div class="rtc">${DRIVERS[driver].n} のベスト5</div><div class="rkl">${list.map((r,i)=>`<div class="${r===e?'me':''}"><span>${i+1}位</span><span>${r.m} m</span><span class="dt">${r.d}</span></div>`).join('')}</div>`;
+}
+function start(){auInit();ENDLESS=!!STAGES[stage].endless;$('g').classList.toggle('endless',ENDLESS);COURSE=ENDLESS?genEndless():STAGES[stage].c;HOLD=DRIVERS[driver].life*.4;FADE=DRIVERS[driver].life*.6;reset();st='count';scr('g');resize()}
 function showStages(){
-  $('stList').innerHTML=STAGES.map((g,i)=>{const b=loadRank(i)[0];return `<button class="st" data-i="${i}"><b>${g.n}</b><span>${g.name}<br>${g.c.split(' ').length}コーナー・難度 ${'★'.repeat(g.lv)}</span></button>`}).join('');
+  $('stList').innerHTML=STAGES.map((g,i)=>{const bd=g.endless?(loadDist()[0]||{}).m:0,sub=g.endless?(bd?`ベスト ${bd} m`:'距離を競う'):`${g.c.split(' ').length}コーナー`;return `<button class="st" data-i="${i}"><b>${g.n}</b><span>${g.name}<br>${sub}　${'★'.repeat(g.lv)}</span></button>`}).join('');
   scr('stages');
 }
 function showBrief(){
   const d=DRIVERS[driver],g=STAGES[stage];
   $('bSel').textContent='';
-  $('bLife').textContent=`リーディングしてから、ドライバーの記憶力しだいで3〜5秒たつと道が完全に消え、ドライバーは覚えていられません。まだ走っていない道が消えると、奈落へ転落してゲームオーバー。ブレーキの直前を狙って読みましょう。`;
+  $('bLife').textContent='タップして道をドライバーに伝えたあと、ドライバーの記憶力によって3〜5秒後に道が消えてしまいます。ドライバーが覚えられるタイミングに合わせてタップしましょう。';
   scr('brief');
 }
 $('bGo').onclick=showDrivers;$('bBBack').onclick=()=>scr('title');
@@ -606,7 +694,7 @@ function render(){
   drawStart();drawFinish();
   if(!fall)drawCar();
   $('spd').firstChild.nodeValue=Math.round(v*3.6);
-  $('tm').textContent=fmt(time);
+  $('tm').textContent=ENDLESS?Math.max(0,Math.round(s-START))+' m':fmt(time);
   $('pg').style.width=Math.min(100,s/fin*100)+'%';
 }
 let last=0;
