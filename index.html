@@ -394,7 +394,7 @@ function build(){
 // ===== 状態 =====
 let st='title',s,v,time,next,cdT,braking,dk,dyT,dq,ox,oy,oz,yaw,vy,vv,goT,fl,fd,info,finT,psi;
 function reset(){
-  build();s=START;v=0;time=0;stallT=0;stopV=false;blind=false;next=0;cdT=-.7;$('fade').style.opacity=0;RT=[0,0,0,0,0];cdN=0;newSecret=false;braking=false;ox=oy=oz=yaw=vy=0;goT=0;fl=false;fd=0;
+  build();s=START;v=0;time=0;stallT=0;stopV=false;blind=false;next=0;cdT=-1;cdV=0;$('fade').style.opacity=0;RT=[0,0,0,0,0];cdN=0;newSecret=false;braking=false;ox=oy=oz=yaw=vy=0;goT=0;fl=false;fd=0;
   $('ov').classList.remove('on');$('finb').classList.remove('on');$('hint').textContent='';
   refreshNotes();
 }
@@ -419,9 +419,12 @@ function die(k,q){sfx(k==='crash'?'crash':'fall');
 }
 function update(dt){
   if(st==='count'){
-    cdT+=dt;if(cdT<0)return;const n=3-Math.floor(cdT);
-    $('cd').textContent=n>0?n:'';if(n>0&&n!==cdN){cdN=n;sayT(['','いち','に','さん'][n],['','one','two','three'][n])}
-    if(cdT>=3){st='run';goT=.8;$('cd').textContent='GO';sayT('ゴー','go');$('hint').textContent='最初のノートをタップ'}
+    cdT+=dt;
+    {const lead=Math.min(.9,Math.max(.1,(SPL===null?400:SPL)/1000));
+     while(cdV<4&&cdT>=CDV[cdV][0]-lead){sayT(CDV[cdV][1],CDV[cdV][2]);cdV++}}
+    if(cdT<0)return;const n=3-Math.floor(cdT);
+    $('cd').textContent=n>0?n:'';if(n>0&&n!==cdN){cdN=n}
+    if(cdT>=3){st='run';goT=.8;$('cd').textContent='GO';$('hint').textContent='最初のノートをタップ'}
     return;
   }
   if(goT>0){goT-=dt;if(goT<=0)$('cd').textContent=''}
@@ -544,7 +547,7 @@ function distHtml(dist){
   const r=dist>0?recAdd(stage,driver,car,dist):{list:recList(stage,driver,car),me:null,pos:0};
   return (newSecret?unlockHtml(4):'')+`<div class="prg"><span>走行距離</span><b>${dist} m</b></div>${r.pos===1?'<div class="nr">NEW RECORD!</div>':''}`+rankBox(r);
 }
-function start(){auInit();ENDLESS=!!STAGES[stage].endless;$('g').classList.toggle('endless',ENDLESS);COURSE=ENDLESS?genEndless():STAGES[stage].c;HOLD=DRIVERS[driver].life*.4;FADE=DRIVERS[driver].life*.6;applyCar();reset();st='count';scr('g');resize()}
+function start(){auInit();ENDLESS=!!STAGES[stage].endless;$('g').classList.toggle('endless',ENDLESS);COURSE=ENDLESS?genEndless():STAGES[stage].c;HOLD=DRIVERS[driver].life*.4;FADE=DRIVERS[driver].life*.6;applyCar();reset();st='count';scr('g');resize();warmSpeech()}
 const CARS=[
  {n:'BALANCE',name:'バランス型',p:5,b:5,h:5,col:[255,194,26],css:'#ffc21a'},
  {n:'CORNER',name:'コーナリング型',p:4,b:6,h:7,col:[59,155,255],css:'#3b9bff',hint:'ベテランの若手とSS3を完走しよう'},
@@ -636,6 +639,11 @@ function voiceLabel(){
   if(AU.vi<0)return '声: 自動('+(AU.gender==='m'?'男性':'女性')+'優先)';
   const v=vlist(AU.lang)[AU.vi];return '声: '+(v?v.name:'自動');
 }
+let SPL=null; // 読み上げの開始までの遅れ(ms)。カウントダウンの声を、その分だけ早く出す
+function warmSpeech(){
+  if(!AU.voice||!window.speechSynthesis)return;
+  try{const u=new SpeechSynthesisUtterance('あ'),t0=performance.now();u.volume=0;u.lang=AU.lang==='en'?'en-US':'ja-JP';u.onstart=()=>{const l=performance.now()-t0;SPL=SPL===null?l:Math.min(SPL,l)};speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}
+}
 function say(t,l){
   if(!AU.voice||!window.speechSynthesis||!t)return;
   l=l||AU.lang;
@@ -643,7 +651,8 @@ function say(t,l){
     const ss=speechSynthesis,v=pickV(l),u=new SpeechSynthesisUtterance(t),want=(AU.gender==='m'?GM:GF)[l];
     u.lang=l==='en'?'en-US':'ja-JP';if(v)u.voice=v;
     u.rate=l==='en'?1.1:1.25;u.pitch=(AU.vi>=0||(v&&want.test(v.name)))?1:(AU.gender==='m'?.75:1.2);u.volume=1;
-    const go=()=>{try{ss.resume();ss.speak(u)}catch(e){}};
+    let t0=0;u.onstart=()=>{if(t0){const l=performance.now()-t0;SPL=SPL===null?l:SPL*.5+l*.5}};
+    const go=()=>{try{t0=performance.now();ss.resume();ss.speak(u)}catch(e){}};
     if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,60)}else go();
   }catch(e){}
 }
@@ -716,7 +725,7 @@ function sfx(k){
 }
 // リーディングのタイミング評価: 道が消えるまでの時間(早すぎの限界)と、ブレーキ開始までの時間(遅すぎの限界)の間の位置で判定
 const LB=['早い','やや早い','ちょうど','やや遅い','遅い'],LC=['#ff6a4d','#ffb02e','#7dff9a','#ffb02e','#ff6a4d'];
-let RT=[0,0,0,0,0],cdN=0;
+let RT=[0,0,0,0,0],cdN=0,cdV=0;const CDV=[[0,'さん','three'],[1,'に','two'],[2,'いち','one'],[3,'ゴー','go']];
 function pop(k){const e=$('rt');e.textContent=LB[k];e.style.color=LC[k];e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
 function rate(q){
   const sp=Math.max(v,3),tau=(q.s0-s)/sp,life=HOLD+FADE,P=q.prof;
