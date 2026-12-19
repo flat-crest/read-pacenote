@@ -394,7 +394,7 @@ function build(){
 // ===== 状態 =====
 let st='title',s,v,time,next,cdT,braking,dk,dyT,dq,ox,oy,oz,yaw,vy,vv,goT,fl,fd,info,finT,psi;
 function reset(){
-  build();s=START;v=0;time=0;stallT=0;stopV=false;blind=false;next=0;cdT=-1;cdV=0;$('fade').style.opacity=0;RT=[0,0,0,0,0];cdN=0;newSecret=false;braking=false;ox=oy=oz=yaw=vy=0;goT=0;fl=false;fd=0;
+  build();s=START;v=0;time=0;stallT=0;stopV=false;blind=false;next=0;cdT=-1.4;cdV=0;cdOK=[0,0,0,0];cdHold=0;$('fade').style.opacity=0;RT=[0,0,0,0,0];cdN=0;newSecret=false;braking=false;ox=oy=oz=yaw=vy=0;goT=0;fl=false;fd=0;
   $('ov').classList.remove('on');$('finb').classList.remove('on');$('hint').textContent='';
   refreshNotes();
 }
@@ -420,11 +420,15 @@ function die(k,q){sfx(k==='crash'?'crash':'fall');
 function update(dt){
   if(st==='count'){
     cdT+=dt;
-    {const lead=Math.min(.9,Math.max(.1,(SPL===null?400:SPL)/1000));
-     while(cdV<4&&cdT>=CDV[cdV][0]-lead){sayT(CDV[cdV][1],CDV[cdV][2]);cdV++}}
-    if(cdT<0)return;const n=3-Math.floor(cdT);
+    {const lead=Math.min(.9,Math.max(.1,(CDL===null?(SPL===null?400:SPL):CDL)/1000));
+     while(cdV<4&&cdT>=CDV[cdV][0]-lead&&(cdV>0||WARM||cdT>=-.2)){const k=cdV;cdV++;sayT(CDV[k][1],CDV[k][2],{noCancel:true,onstart:d=>cdSync(k,d)})}}
+    if(cdT>=0){ // 声が出るまで、次の数字に進まない(声が使えないときは時計どおり)
+      const kk=Math.min(3,Math.floor(cdT)),vOn=AU.voice&&window.speechSynthesis;
+      if(vOn&&!cdOK[kk]&&cdT>=kk){cdT=kk;cdHold+=dt;cdShow=kk-1;if(cdHold>(kk?.6:1))cdOK[kk]=true}else{cdHold=0;cdShow=kk}
+    }
+    if(cdT<0)return;const n=cdShow<0?0:3-cdShow;
     $('cd').textContent=n>0?n:'';if(n>0&&n!==cdN){cdN=n}
-    if(cdT>=3){st='run';goT=.8;$('cd').textContent='GO';$('hint').textContent='最初のノートをタップ'}
+    if(cdT>=3&&cdShow>=3){st='run';goT=.8;$('cd').textContent='GO';$('hint').textContent='最初のノートをタップ'}
     return;
   }
   if(goT>0){goT-=dt;if(goT<=0)$('cd').textContent=''}
@@ -640,23 +644,25 @@ function voiceLabel(){
   const v=vlist(AU.lang)[AU.vi];return '声: '+(v?v.name:'自動');
 }
 let SPL=null; // 読み上げの開始までの遅れ(ms)。カウントダウンの声を、その分だけ早く出す
+let WARM=true,CDL=null;
 function warmSpeech(){
-  if(!AU.voice||!window.speechSynthesis)return;
-  try{const u=new SpeechSynthesisUtterance('あ'),t0=performance.now();u.volume=0;u.lang=AU.lang==='en'?'en-US':'ja-JP';u.onstart=()=>{const l=performance.now()-t0;SPL=SPL===null?l:Math.min(SPL,l)};speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}
+  WARM=true;CDL=null;if(!AU.voice||!window.speechSynthesis)return;
+  WARM=false;setTimeout(()=>{WARM=true},1300);
+  try{const u=new SpeechSynthesisUtterance('あ'),t0=performance.now();u.onend=u.onerror=()=>{WARM=true};u.volume=0;u.lang=AU.lang==='en'?'en-US':'ja-JP';u.onstart=()=>{const l=performance.now()-t0;SPL=SPL===null?l:Math.min(SPL,l)};speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}
 }
-function say(t,l){
+function say(t,l,o){
   if(!AU.voice||!window.speechSynthesis||!t)return;
   l=l||AU.lang;
   try{
     const ss=speechSynthesis,v=pickV(l),u=new SpeechSynthesisUtterance(t),want=(AU.gender==='m'?GM:GF)[l];
     u.lang=l==='en'?'en-US':'ja-JP';if(v)u.voice=v;
     u.rate=l==='en'?1.1:1.25;u.pitch=(AU.vi>=0||(v&&want.test(v.name)))?1:(AU.gender==='m'?.75:1.2);u.volume=1;
-    let t0=0;u.onstart=()=>{if(t0){const l=performance.now()-t0;SPL=SPL===null?l:SPL*.5+l*.5}};
+    let t0=0;u.onstart=()=>{if(t0){const d=performance.now()-t0;SPL=SPL===null?d:SPL*.5+d*.5;if(o&&o.onstart)o.onstart(d)}};
     const go=()=>{try{t0=performance.now();ss.resume();ss.speak(u)}catch(e){}};
-    if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,60)}else go();
+    if(!(o&&o.noCancel)&&(ss.speaking||ss.pending)){ss.cancel();setTimeout(go,60)}else go();
   }catch(e){}
 }
-function sayT(ja,en){if(AU.lang==='en')say(en,'en');else say(ja,'ja')}
+function sayT(ja,en,o){if(AU.lang==='en')say(en,'en',o);else say(ja,'ja',o)}
 function optInner(){
   const on=x=>x?'ON':'OFF',c=x=>x?'on':'';
   return `<div class="tabs"><button data-o="fx" class="${c(AU.fx)}">効果音 ${on(AU.fx)}</button><button data-o="voice" class="${c(AU.voice)}">読み上げ ${on(AU.voice)}</button></div>`
@@ -725,7 +731,11 @@ function sfx(k){
 }
 // リーディングのタイミング評価: 道が消えるまでの時間(早すぎの限界)と、ブレーキ開始までの時間(遅すぎの限界)の間の位置で判定
 const LB=['早い','やや早い','ちょうど','やや遅い','遅い'],LC=['#ff6a4d','#ffb02e','#7dff9a','#ffb02e','#ff6a4d'];
-let RT=[0,0,0,0,0],cdN=0,cdV=0;const CDV=[[0,'さん','three'],[1,'に','two'],[2,'いち','one'],[3,'ゴー','go']];
+function cdSync(k,d){ // 声が実際に出た瞬間に、画面のカウントを合わせる(声が主、画面が従)
+  CDL=k===0?d*.6:d;cdOK[k]=true;if(st!=='count')return;
+  const e=k-cdT;if(e>0&&e<.35)cdT=k;
+}
+let RT=[0,0,0,0,0],cdN=0,cdV=0,cdOK=[0,0,0,0],cdHold=0,cdShow=0;const CDV=[[0,'さん','three'],[1,'に','two'],[2,'いち','one'],[3,'ゴー','go']];
 function pop(k){const e=$('rt');e.textContent=LB[k];e.style.color=LC[k];e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
 function rate(q){
   const sp=Math.max(v,3),tau=(q.s0-s)/sp,life=HOLD+FADE,P=q.prof;
