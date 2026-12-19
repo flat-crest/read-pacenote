@@ -47,7 +47,7 @@ h1{margin:0;font-size:clamp(38px,11vw,60px);line-height:.95;font-weight:800;lett
 .ex{display:flex;justify-content:center;gap:28px;background:#fbfbf7;color:#111;border-radius:12px;padding:10px;font-size:58px;font-weight:800;line-height:1.1}.ex .t{padding:0 10px}.ex .c{background:#ffe45c;border-radius:6px}
 .how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.how li{font-size:19px;line-height:1.4;color:#c3ccd3}.how .hd{display:flex;gap:10px;align-items:baseline}.how b{font-size:30px;color:var(--acc);white-space:nowrap;flex:0 0 auto}.how u{text-decoration:none;font-size:22px;font-weight:800;color:#fff}
 .tip{background:#1d262e;border-radius:12px;padding:10px 14px}.tip h4{margin:0 0 4px;font-size:25px;color:var(--acc)}.tip.bad h4{color:#ff7a5c}.tip p{margin:0;font-size:19px;line-height:1.4;color:#c3ccd3}
-#tm{display:none}
+#tm{display:block}
 #bPause{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:16px;font-weight:800;z-index:3}
 #rt{position:absolute;top:66px;left:0;right:0;text-align:center;font-size:46px;font-weight:800;opacity:0;pointer-events:none;text-shadow:0 0 14px #000}
 #rt.on{animation:pop 1.2s ease-out}
@@ -156,7 +156,7 @@ h1 .hl{color:var(--acc)}
 /* stage cards equal height, endless */
 .st{min-height:86px}.st b{font-size:clamp(28px,8.4vw,36px);flex:0 0 auto}
 .st span{font-size:clamp(15px,4.3vw,20px);white-space:nowrap;min-width:0;line-height:1.35}
-.endless #tm{display:block}.endless #pg{display:none}
+.endless #tm{display:none}.endless #pg{display:none}
 #tm{font-size:34px;text-shadow:0 2px 12px #000;font-style:italic}
 .nr{margin-top:4px;color:var(--acc);font-family:var(--disp);font-size:20px;letter-spacing:.04em}
 .rkl{display:grid;gap:4px;margin-top:6px}.rkl div{display:flex;justify-content:space-between;gap:10px;font-size:18px;font-weight:800;background:#0d1217;border-radius:8px;padding:4px 10px}.rkl .me{outline:2px solid var(--acc)}.rkl .dt{color:var(--dim);font-weight:600}
@@ -192,6 +192,43 @@ h1 .hl{color:var(--acc)}
 .st small{display:block;font-size:12px;color:var(--acc);font-weight:600;white-space:nowrap;line-height:1.3}
 .ch{color:#9aa7b1}.cr.lock{opacity:.75}
 .st.lock em{font-style:normal;white-space:nowrap;font-size:clamp(13px,3.8vw,16px);line-height:1.4;display:block}
+#rcol{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#trip{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 10px;border-radius:10px;border:2px solid #0a0d10;box-shadow:0 0 0 1px #2c3640,0 4px 12px rgba(0,0,0,.55);background:repeating-linear-gradient(45deg,#14181d 0 3px,#0d1014 3px 6px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tripd{width:96px;height:35px;background:#050806;border-radius:4px;padding:4px 6px;box-shadow:inset 0 0 8px rgba(0,0,0,.9)}
+#tripd svg{display:block;width:100%;height:100%}
+#tripl{display:flex;flex-direction:column;align-items:center;line-height:1.1;font-style:normal}
+#tripl i{font-style:normal;font-size:13px;color:#9aa7b1;font-weight:700}
+#tripl b{font-size:12px;color:var(--acc);font-weight:800;white-space:nowrap}
+.endless #trip{cursor:default}
+#tm.loss{color:#ff6a5a;text-shadow:0 0 14px rgba(255,80,60,.7)}
+#rank .lb{font-size:14px;color:var(--dim);margin:12px 0 4px;font-weight:700;letter-spacing:.08em}
+#rank .tabs button{font-size:20px;padding:8px 4px}
+#rank .tabs.cc{flex-wrap:wrap}#rank .tabs.cc button{font-size:15px;flex:1 1 30%;text-align:left;padding:8px 8px}
+#rank h4{margin:16px 0 8px;font-size:20px}#rank h4 small{display:block;font-size:13px;color:var(--dim);font-weight:600;margin-top:2px}
+#rank .rkl div,.rkl div{align-items:center}#rank .rkl div{font-size:22px;padding:8px 12px}#rank .empty{color:var(--dim);font-size:18px;margin:10px 0}
+#rank #rkList{overflow-y:auto;flex:1 1 auto}
+/* HUD 数字の固定幅 */
+#spdn i,#tm i{display:inline-block;font-style:inherit;text-align:center}
+#spdn i.d,#tm i.d{width:.62em}#tm i.p{width:.32em}
+#spd{display:flex;align-items:flex-end}#spd small{margin-bottom:6px}
+#trip{flex-direction:column;align-items:stretch;gap:5px;padding:7px 10px;cursor:default}
+#trip .tr1,#trip .tr2{display:flex;align-items:center;gap:8px}
+#trip .tr2{justify-content:flex-end;gap:6px}
+#trip i{font-style:normal;font-size:13px;color:#9aa7b1;font-weight:700}
+#trip .tr2 b{font-size:11px;color:var(--acc);font-weight:800;margin-right:auto}
+#tripr{width:62px;height:21px;background:#050806;border-radius:3px;padding:2px 4px;box-shadow:inset 0 0 6px rgba(0,0,0,.9)}
+#tripr svg{display:block;width:100%;height:100%}
+.endless .tr2{display:none}
+#trip{pointer-events:none}
+/* FINISH 演出 */
+#finb{position:absolute;left:0;right:0;top:34%;transform:translateY(-50%);display:none;flex-direction:column;align-items:center;gap:6px;z-index:6;pointer-events:none}
+#finb.on{display:flex;animation:finPop .7s cubic-bezier(.2,1.6,.4,1) both}
+#finb .ft{font-family:var(--disp);font-size:clamp(54px,18vw,92px);line-height:1;color:var(--acc);font-style:italic;transform:skewX(-8deg);letter-spacing:.02em;-webkit-text-stroke:3px #14181c;paint-order:stroke fill;text-shadow:0 6px 0 #14181c,0 0 40px rgba(255,194,26,.55)}
+#finb .fs{font-size:26px;font-weight:800;color:#fff;text-shadow:0 2px 12px #000;letter-spacing:.06em;min-height:30px}
+#finb .fbar{width:100%;height:22px;background:repeating-conic-gradient(#f4f6f8 0 25%,#14181c 0 50%) 0 0/22px 22px;box-shadow:0 0 18px rgba(0,0,0,.7);animation:finSlide 1.2s linear infinite}
+@keyframes finPop{0%{opacity:0;transform:translateY(-50%) scale(2.6)}60%{opacity:1}100%{opacity:1;transform:translateY(-50%) scale(1)}}
+@keyframes finSlide{to{background-position:44px 0}}
+.st b{width:2.8em;text-align:left;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -206,6 +243,7 @@ h1 .hl{color:var(--acc)}
   <h1>ペースノートを<br><span class="hl">読め！</span></h1>
   <p class="sub">ノートをタップして、道を読め。早すぎれば道は消え、遅ければ止まれない。</p>
   <button class="btn" id="bStart">競技開始</button>
+  <button class="btn g" id="bRank">ランキング</button>
   <button class="btn g" id="bOpt">オプション</button>
   <button class="btn g sm" id="bReset">データリセット</button>
   
@@ -255,7 +293,7 @@ h1 .hl{color:var(--acc)}
   </div>
   <div class="tp"><h4>遊び方</h4><p>実際のラリーでは、コ・ドライバーがペースノートを声に出して読み、ドライバーはその声を頼りに、道の形状をイメージしながら走行します。</p><p>このゲームでは、黄色く光っている文字をタップすると、先に続く道が現れます。順番にタップすることで、ラリーカーを走らせ続けることができます。</p></div>
   <div class="tp e"><h4>タップが早すぎると…</h4><p id="bLife"></p></div>
-  <div class="tp l"><h4>タップが遅すぎると…</h4><p>ブレーキが間に合わず、コース外に落ちてしまいます。コーナーがきついほど減速が必要です。ラリーカーの車速に応じてタイミングを見極めましょう。</p></div>
+  <div class="tp l"><h4>タップが遅すぎると…</h4><p>ブレーキが間に合わず、コース外に落ちてしまいます。コーナーがきついほど減速が必要です。ラリーカーの車速に応じてタイミングを見極めましょう。道の先が分からないときは、ドライバーが止まろうとして、タイムを失います。</p></div>
   <button class="btn" id="bGo">車両選択へ</button>
   <button class="btn g" id="bBBack">戻る</button>
 </div>
@@ -266,7 +304,8 @@ h1 .hl{color:var(--acc)}
     <div id="pg"></div>
     <div id="hint"></div>
     <div id="cd"></div><div id="fade"></div><button id="bPause" aria-label="一時停止">❚❚</button><div id="rt"></div>
-    <div id="hud"><div id="spd">0<small>km/h</small></div><div id="tm">0:00.00</div></div>
+    <div id="hud"><div id="spd"><span id="spdn"></span><small>km/h</small></div><div id="rcol"><div id="trip"><div class="tr1"><div id="tripd"></div><i>km</i></div><div class="tr2"><b>のこり</b><div id="tripr"></div><i>km</i></div></div><div id="tm"></div></div></div>
+    <div id="finb"><div class="fbar"></div><div class="ft">FINISH</div><div class="fs" id="finT"></div><div class="fbar"></div></div>
     
   </div>
   <div id="notes"><div id="win"><div id="rows"></div></div></div>
@@ -293,9 +332,9 @@ const STAGES=[
 let COURSE=STAGES[0].c,stage=0,driver=1;
 const START=20;
 const DRIVERS=[
-{n:'EASY',name:'ベテランの若手ドライバー',memo:'記憶力が良い。道は5秒で消える',life:5},
-{n:'NORMAL',name:'ベテランのおじさんドライバー',memo:'記憶力は普通。道は4秒で消える',life:4},
-{n:'HARD',name:'初心者のおじさんドライバー',memo:'記憶力が悪い。道は3秒で消える',life:3}];
+{n:'EASY',name:'ベテランの若手ドライバー',memo:'記憶力が良い。道は5秒で消える',life:5.5},
+{n:'NORMAL',name:'ベテランのおじさんドライバー',memo:'記憶力は普通。道は4秒で消える',life:4.5},
+{n:'HARD',name:'初心者のおじさんドライバー',memo:'記憶力が悪い。道は3秒で消える',life:3.5}];
 
 const $=id=>document.getElementById(id);
 const scr=n=>{for(const e of document.querySelectorAll('.scr'))e.classList.toggle('on',e.id===n)};
@@ -355,8 +394,8 @@ function build(){
 // ===== 状態 =====
 let st='title',s,v,time,next,cdT,braking,dk,dyT,dq,ox,oy,oz,yaw,vy,vv,goT,fl,fd,info,finT,psi;
 function reset(){
-  build();s=START;v=0;time=0;next=0;cdT=-.7;$('fade').style.opacity=0;RT=[0,0,0,0,0];cdN=0;newSecret=false;braking=false;ox=oy=oz=yaw=vy=0;goT=0;fl=false;fd=0;
-  $('ov').classList.remove('on');$('hint').textContent='';
+  build();s=START;v=0;time=0;stallT=0;stopV=false;blind=false;next=0;cdT=-.7;$('fade').style.opacity=0;RT=[0,0,0,0,0];cdN=0;newSecret=false;braking=false;ox=oy=oz=yaw=vy=0;goT=0;fl=false;fd=0;
+  $('ov').classList.remove('on');$('finb').classList.remove('on');$('hint').textContent='';
   refreshNotes();
 }
 function refreshNotes(){
@@ -393,6 +432,11 @@ function update(dt){
       if(q.type!=='c'||q.t===null||s>=q.ap||alphaOf(q)<=0)continue;
       {const j=s-(q.s0-150);if(j>=0)lim=Math.min(lim,q.prof[Math.min(q.prof.length-1,Math.ceil(j))])}
     }
+    // 先の道が分からないときは、手前で止まろうとする
+    {let end=segs[next+1]?segs[next+1].s0:total,vn=false;
+     for(const q of segs){if(q.t!==null&&q.fa===undefined&&!q.p&&s<q.s0&&alphaOf(q)<=0&&q.s0<end){end=q.s0;vn=true}}
+     if(next<toks.length||vn){const dist=Math.max(0,end-2-s);{const lE=Math.sqrt(2*BRK*.9*dist);blind=lE<lim&&v>lE-.5;lim=Math.min(lim,lE)}
+       stopV=vn;if(v<.3&&dist<1.5){if(vn){st='stalling';dk='stall';dyT=0;braking=false;return}stallT+=dt}else stallT=0}else{stallT=0;blind=false}}
     braking=v>lim+.01;
     const kap=KAP[Math.floor(s)]||0,av=Math.sqrt(Math.max(0,1-Math.pow(v*v*kap/GRIP,2)));
     if(v>lim)v=Math.max(lim,v-BRK*av*dt);else v=Math.min(lim,v+ACC*(1-v/VTOP)*av*dt);
@@ -404,8 +448,10 @@ function update(dt){
       
     }
     const kEnd=next<toks.length?segs[next+1].s0:total;
-    if(s>=fin){st='fin';finT=0;return}
-    if(s>kEnd+.5){die('edge');return}
+    if(s>=fin){st='fin';finT=0;fireFinish();return}
+    if(s>kEnd+6){die('edge');return}
+  }else if(st==='stalling'){
+    dyT+=dt;v=0;braking=false;if(dyT>1.2)over();
   }else if(st==='dying'){
     dyT+=dt;
     if(!fl){ // オーバースピード: 進入時の進行方向へ滑っていく
@@ -434,9 +480,14 @@ const TIPS={
   '直線のあとのコーナーを読む前に、直線の数字を先にタップしておこう。記号は順番どおりにしか読めない',
   '車速が速いと、直線もあっという間に終わる。走りながら直線の残り距離を意識しよう'],
  all:['数字の大きい緩いコーナーは、ブレーキなしで通れることも。あわてず次の情報を準備しよう','「すぐ」の直線はこわい。コーナーを読んだら、すぐ次を伝えよう']};
+TIPS.stall=TIPS.fade;
 function tipHtml(){const p=[...TIPS[dk],...TIPS.all];return `<div class="tipb"><b>TIPS</b>${p[Math.floor(Math.random()*p.length)]}</div>`}
-const MSG={crash:['コースアウト','コーナーを読むのが遅い','ブレーキが間に合わなかった…'],fade:['奈落へ転落','ノートを読むのが早すぎる','ドライバーの記憶から消えてしまった…'],edge:['転落','次のノートを読むのが遅い','道の先を教えるのが間に合わなかった…']};
+const MSG={crash:['コースアウト','コーナーを読むのが遅い','ブレーキが間に合わなかった…'],fade:['奈落へ転落','ノートを読むのが早すぎる','ドライバーの記憶から消えてしまった…'],stall:['リタイア','ノートを読むのが早すぎる','ドライバーの記憶から消えてしまった…'],edge:['転落','次のノートを読むのが遅い','道の先を教えるのが間に合わなかった…']};
+function fireFinish(){
+  const f=$('finb');$('finT').textContent=ENDLESS?'':'TIME  '+fmt(time);f.classList.remove('on');void f.offsetWidth;f.classList.add('on');sfx('finish');
+}
 function ovShow(h,body,big){
+  $('finb').classList.remove('on');
   $('ov').querySelector('.card').innerHTML=`<h3>${h}</h3>${big?`<div class="big">${big}</div>`:''}<div class="bd">${body}</div><button class="btn" id="oA">もう一度</button><button class="btn g" id="oB">ステージ選択へ</button>`;
   $('ov').classList.add('on');
   $('oA').onclick=start;$('oB').onclick=()=>{st='title';showStages()};
@@ -444,15 +495,41 @@ function ovShow(h,body,big){
 function over(){st='over';const m=MSG[dk];if(ENDLESS){ovShow(m[0],`<div class="why">${m[1]}<small>${m[2]}</small></div>`+distHtml(Math.max(0,Math.round(s-START)))+tipHtml());return}const p=Math.min(100,Math.round(Math.min(s,fin)/fin*100));
   ovShow(m[0],`<div class="why">${m[1]}<small>${m[2]}</small></div><div class="prg"><span>進行度</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div>`+statsHtml()+tipHtml())}
 function overOld(){st='over';const m=MSG[dk];ovShow(m[0],m[1]+(dk==='crash'?`<br>${info}`:'')+`<br>進行 ${Math.min(100,Math.round(Math.min(s,fin)/fin*100))}%`)}
+// ===== 記録(ステージ×ドライバー×車ごとのベスト5) =====
+function recAll(){
+  let raw=null;try{raw=localStorage.getItem('codriver_rec')}catch(e){}
+  if(raw===null){ // 旧データの引き継ぎ(車はバランス型として扱う)
+    const all=[],now=Date.now();
+    try{for(let d=0;d<3;d++){
+      JSON.parse(localStorage.getItem('codriver_dist_'+d)||'[]').forEach(r=>all.push({s:3,d,c:0,v:r.m,t:now}));
+      for(let k=0;k<3;k++){const b=parseFloat(localStorage.getItem('codriver_rank_best_'+STAGES[k].n+'_'+d));if(b>0)all.push({s:k,d,c:0,v:b,t:now})}}}catch(e){}
+    try{localStorage.setItem('codriver_rec',JSON.stringify(all))}catch(e){}
+    return all}
+  try{return JSON.parse(raw)||[]}catch(e){return[]}
+}
+const recCmp=si=>STAGES[si].endless?(a,b)=>b.v-a.v:(a,b)=>a.v-b.v;
+function recList(si,d,c){return recAll().filter(r=>r.s===si&&r.d===d&&r.c===c).sort(recCmp(si))}
+function recAdd(si,d,c,v){
+  let all=recAll();const e={s:si,d,c,v,t:Date.now()};all.push(e);
+  const list=all.filter(r=>r.s===si&&r.d===d&&r.c===c).sort(recCmp(si)),pos=list.indexOf(e)+1,keep=new Set(list.slice(0,5));
+  all=all.filter(r=>!(r.s===si&&r.d===d&&r.c===c)||keep.has(r));
+  try{localStorage.setItem('codriver_rec',JSON.stringify(all))}catch(x){}
+  return{list:list.slice(0,5),me:e,pos};
+}
+const recFmt=(si,v)=>STAGES[si].endless?v+' m':fmt(v);
+const recDate=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()};
+function rankRows(si,list,me){return list.map((r,i)=>`<div class="${r===me?'me':''}"><span>${i+1}位</span><span>${recFmt(si,r.v)}</span><span class="dt">${recDate(r.t)}</span></div>`).join('')}
+function rankBox(r){
+  return `<div class="rtc">${DRIVERS[driver].n} × ${CARS[car].name} のベスト5</div><div class="rkl">${rankRows(stage,r.list,r.me)}${r.pos>5?`<div class="me"><span>圏外</span><span>${recFmt(stage,r.me.v)}</span><span class="dt">${r.pos}位</span></div>`:''}</div>`;
+}
 function loadRank(id=stage,d=driver){try{return JSON.parse(localStorage.getItem('codriver_rank_'+STAGES[id].n+'_'+d)||'[]')}catch(e){return[]}}
 function win(){
-  st='over';if(ENDLESS){ovShow('走破!',distHtml(Math.max(0,Math.round(s-START))));return}let list=loadRank();const d=new Date(),e={t:time,d:`${d.getMonth()+1}/${d.getDate()}`};
-  list.push(e);list.sort((a,b)=>a.t-b.t);const pos=list.indexOf(e)+1;list=list.slice(0,5);
-  
+  st='over';if(ENDLESS){ovShow('走破!',distHtml(Math.max(0,Math.round(s-START))));return}
+  const r=recAdd(stage,driver,car,time);
   let note='';if(STAGES[stage].n==='SS3'){const i=driver+1;if(unlockCar(i))note=unlockHtml(i)}
-  ovShow(STAGES[stage].n+' 完走!','<div class="why">フィニッシュ！</div>'+note);
+  ovShow(STAGES[stage].n+' 完走!',`<div class="prg"><span>タイム</span><b>${fmt(time)}</b></div>${r.pos===1?'<div class="nr">NEW RECORD!</div>':`<div class="rtc">${r.pos}位</div>`}`+rankBox(r)+note);
 }
-let ENDLESS=false,newSecret=false;
+let ENDLESS=false,newSecret=false,stopV=false,stallT=0,blind=false;
 function genEndless(){
   const out=[],rnd=Math.random,gs=()=>(rnd()+rnd()+rnd()-1.5)*1.15;
   for(let i=0;i<400;i++){
@@ -464,10 +541,8 @@ function genEndless(){
 }
 function loadDist(){try{return JSON.parse(localStorage.getItem('codriver_dist_'+driver)||'[]')}catch(e){return[]}}
 function distHtml(dist){
-  let list=loadDist();const prev=list[0]?list[0].m:0,dd=new Date(),e={m:dist,d:`${dd.getMonth()+1}/${dd.getDate()}`};
-  if(dist>0){list.push(e);list.sort((a,b)=>b.m-a.m);list=list.slice(0,5);try{localStorage.setItem('codriver_dist_'+driver,JSON.stringify(list))}catch(x){}}
-  const isNew=dist>0&&dist>prev;
-  return (newSecret?unlockHtml(4):'')+`<div class="prg"><span>走行距離</span><b>${dist} m</b></div>${isNew?'<div class="nr">NEW RECORD!</div>':''}<div class="rtc">${DRIVERS[driver].n} のベスト5</div><div class="rkl">${list.map((r,i)=>`<div class="${r===e?'me':''}"><span>${i+1}位</span><span>${r.m} m</span><span class="dt">${r.d}</span></div>`).join('')}</div>`;
+  const r=dist>0?recAdd(stage,driver,car,dist):{list:recList(stage,driver,car),me:null,pos:0};
+  return (newSecret?unlockHtml(4):'')+`<div class="prg"><span>走行距離</span><b>${dist} m</b></div>${r.pos===1?'<div class="nr">NEW RECORD!</div>':''}`+rankBox(r);
 }
 function start(){auInit();ENDLESS=!!STAGES[stage].endless;$('g').classList.toggle('endless',ENDLESS);COURSE=ENDLESS?genEndless():STAGES[stage].c;HOLD=DRIVERS[driver].life*.4;FADE=DRIVERS[driver].life*.6;applyCar();reset();st='count';scr('g');resize()}
 const CARS=[
@@ -500,8 +575,10 @@ function showCars(){
 }
 $('carList').onclick=e=>{const b=e.target.closest('.cr:not(.lock)');if(b){car=+b.dataset.i;try{localStorage.setItem('codriver_car',car)}catch(x){}showDrivers()}};
 $('bCBack').onclick=()=>scr('brief');
+const SKM={};
+function stageKm(i){if(SKM[i]!==undefined)return SKM[i];const old=COURSE;COURSE=STAGES[i].c;try{build();SKM[i]=(fin-START)/1000}catch(e){SKM[i]=0}COURSE=old;return SKM[i]}
 function showStages(){
-  $('stList').innerHTML=STAGES.map((g,i)=>{if(g.endless&&!loadUnl().slice(1,4).every(Boolean))return `<div class="st lock"><b>${g.n}</b><span>? ? ?<br><em>3人のドライバーと<br>SS3を完走しよう</em></span></div>`;const bd=g.endless?(loadDist()[0]||{}).m:0,sub=g.endless?(bd?`ベスト ${bd} m`:'距離を競う'):`${g.c.split(' ').length}コーナー`;return `<button class="st" data-i="${i}"><b>${g.n}</b><span>${g.name}<br>${sub}<br>難易度：${'★'.repeat(g.lv)}${g.n==='SS3'&&!loadUnl()[driver+1]?'<small>完走で新しい車両が解禁</small>':''}</span></button>`}).join('');
+  $('stList').innerHTML=STAGES.map((g,i)=>{if(g.endless&&!loadUnl().slice(1,4).every(Boolean))return `<div class="st lock"><b>${g.n}</b><span>? ? ?<br><em>3人のドライバーと<br>SS3を完走しよう</em></span></div>`;const bd=g.endless?(recList(i,driver,car)[0]||{}).v:0,sub=g.endless?(bd?`ベスト ${bd} m`:'距離を競う'):`全長 ${stageKm(i).toFixed(2)} km`;return `<button class="st" data-i="${i}"><b>${g.n}</b><span>${g.name}<br>${sub}<br>難易度：${'★'.repeat(g.lv)}${g.n==='SS3'&&!loadUnl()[driver+1]?'<small>完走で新しい車両が解禁</small>':''}</span></button>`}).join('');
   scr('stages');
 }
 function showBrief(){
@@ -524,12 +601,19 @@ function showDrivers(){
 }
 $('drList').onclick=e=>{const b=e.target.closest('.dr');if(b){driver=+b.dataset.i;showStages()}};
 $('bStart').onclick=showBrief;$('bSBack').onclick=showDrivers;$('bDBack').onclick=showCars;
-let rkD=1;
+let rkS=0,rkD=1,rkC=0;
+function showRank(){rkS=Math.min(3,Math.max(0,stage|0));rkD=driver|0;rkC=car|0;renderRank();scr('rank')}
 function renderRank(){
-  $('rkList').innerHTML=`<div class="tabs">${DRIVERS.map((d,i)=>`<button data-d="${i}" class="${i===rkD?'on':''}">${d.n}</button>`).join('')}</div>`+STAGES.map((g,k)=>{const l=loadRank(k,rkD);return `<h4>${g.n} ${g.name}</h4>`+(l.length?l.map((e,i)=>`<div class="rk"><span>${i+1}　${fmt(e.t)}</span><i>${e.d}</i></div>`).join(''):'<p class="sub">記録なし</p>')}).join('');
+  const un=loadUnl(),cs=CARS.map((c,i)=>i).filter(i=>i===0||un[i]);if(!cs.includes(rkC))rkC=0;
+  const list=recList(rkS,rkD,rkC);
+  $('rkList').innerHTML=`<div class="lb">ステージ</div><div class="tabs" data-k="s">${STAGES.map((g,i)=>`<button data-v="${i}" class="${i===rkS?'on':''}">${g.n}</button>`).join('')}</div>`
+   +`<div class="lb">ドライバー</div><div class="tabs" data-k="d">${DRIVERS.map((d,i)=>`<button data-v="${i}" class="${i===rkD?'on':''}">${d.n}</button>`).join('')}</div>`
+   +`<div class="lb">車両</div><div class="tabs cc" data-k="c">${cs.map(i=>`<button data-v="${i}" class="${i===rkC?'on':''}" style="border-left:5px solid ${CARS[i].css}">${CARS[i].name}</button>`).join('')}</div>`
+   +`<h4>${STAGES[rkS].n} ${STAGES[rkS].name}<small>${STAGES[rkS].endless?'走行距離(長いほど上位)':'タイム(短いほど上位)'}</small></h4>`
+   +(list.length?`<div class="rkl">${rankRows(rkS,list.slice(0,5),null)}</div>`:'<p class="empty">まだ記録がありません</p>');
 }
-
-$('rkList').onclick=e=>{const b=e.target.closest('[data-d]');if(b){rkD=+b.dataset.d;renderRank()}};
+$('rkList').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const k=b.parentElement.dataset.k,v=+b.dataset.v;if(k==='s')rkS=v;else if(k==='d')rkD=v;else rkC=v;renderRank()};
+$('bRank').onclick=showRank;
 $('bBack').onclick=()=>scr('title');
 
 // ===== 読み上げ・評価・サウンド・一時停止 =====
@@ -622,6 +706,10 @@ function sfx(k){
   if(k==='crash'){
     a.cg.gain.cancelScheduledValues(t);a.cg.gain.setValueAtTime(.3,t);a.cg.gain.exponentialRampToValueAtTime(.001,t+.9);
     o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(40,t+.4);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.start(t);o.stop(t+.6);
+  }else if(k==='finish'){
+    [[0,523],[.14,659],[.28,784],[.46,1047]].forEach(([d,f],n)=>{const oo=c.createOscillator(),gg=c.createGain();oo.type='triangle';oo.connect(gg);gg.connect(c.destination);
+      oo.frequency.setValueAtTime(f,t+d);gg.gain.setValueAtTime(.0001,t+d);gg.gain.exponentialRampToValueAtTime(.16,t+d+.02);gg.gain.exponentialRampToValueAtTime(.001,t+d+(n===3?.9:.2));oo.start(t+d);oo.stop(t+d+1)});
+    return;
   }else{
     o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(120,t+1.3);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.start(t);o.stop(t+1.5);
   }
@@ -669,7 +757,7 @@ $('bPause').onclick=pauseGame;
 $('bReset').onclick=()=>$('cfm').classList.add('on');
 $('cfN').onclick=()=>$('cfm').classList.remove('on');
 $('cfY').onclick=()=>{
-  try{Object.keys(localStorage).filter(k=>/^codriver_(rank_|dist_|cars$|car$)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(x){}
+  try{Object.keys(localStorage).filter(k=>/^codriver_(rank_|dist_|rec$|cars$|car$)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(x){}
   car=0;$('cfm').classList.remove('on');
   const sub=$('title').querySelector('.sub'),old=sub.textContent;sub.textContent='データをリセットしました';sub.style.color='#ffc21a';
   setTimeout(()=>{sub.textContent=old;sub.style.color=''},2500);
@@ -723,6 +811,29 @@ function box(x0,x1,y0,y1,z0,z1,c){
 }
 const mkCar=col=>[...box(-1,1,.3,1.1,-2.1,2.1,col),...box(-.85,.85,1.1,1.8,-1.2,.9,[40,52,64])];let CAR=mkCar([255,194,26]);
 function carPt(p){const co=Math.cos(yaw),si=Math.sin(yaw);return P(ox+p[0]*co+p[2]*si,oy+p[1],oz-p[0]*si+p[2]*co)}
+
+// ===== トリップメーター(7セグ表示) =====
+function seg7(host){
+  const SG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
+  const hz=y=>`2,${y+1.7} 4,${y} 16,${y} 18,${y+1.7} 16,${y+3.4} 4,${y+3.4}`;
+  const vt=(x,y)=>`${x+1.7},${y} ${x+3.4},${y+1.9} ${x+3.4},${y+13.3} ${x+1.7},${y+15.2} ${x},${y+13.3} ${x},${y+1.9}`;
+  const P7={a:hz(0),g:hz(16.3),d:hz(32.6),f:vt(0,2),b:vt(16.6,2),e:vt(0,18.3),c:vt(16.6,18.3)};
+  const xs=[0,24,54,78],NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('viewBox','0 0 102 36');
+  const g=document.createElementNS(NS,'g');g.setAttribute('transform','skewX(-7) translate(5,0)');svg.appendChild(g);
+  const dg=xs.map(x=>{const o={};for(const k in P7){const e=document.createElementNS(NS,'polygon');e.setAttribute('points',P7[k]);e.setAttribute('transform',`translate(${x},0)`);g.appendChild(e);o[k]=e}return o});
+  const dot=document.createElementNS(NS,'circle');dot.setAttribute('cx',48.5);dot.setAttribute('cy',34);dot.setAttribute('r',2.2);g.appendChild(dot);
+  const ON='#47ff7e',OFF='rgba(71,255,126,.09)';let last='';
+  dot.setAttribute('fill',ON);
+  svg.style.filter='drop-shadow(0 0 3px rgba(71,255,126,.55))';
+  const api={set(str){if(str===last)return;last=str;const ds=str.replace('.','');
+    for(let i=0;i<4;i++){const on=SG[ds[i]]||'';for(const k in dg[i])dg[i][k].setAttribute('fill',on.includes(k)?ON:OFF)}}};
+  api.set('00.00');host.appendChild(svg);return api;
+}
+const TRIP=seg7($('tripd')),TRIP2=seg7($('tripr'));
+function cells(el,str){if(el._s===str)return;el._s=str;const a=[...str];
+  if(!el._c||el._c.length!==a.length){el.textContent='';el._c=a.map(ch=>{const i=document.createElement('i');i.className=/[\d\u00a0]/.test(ch)?'d':'p';el.appendChild(i);return i})}
+  a.forEach((ch,k)=>{if(el._c[k].textContent!==ch)el._c[k].textContent=ch})}
 function drawCar(){
   if(oy>-1){const sh=[[-1.4,0,-2.4],[1.4,0,-2.4],[1.4,0,2.4],[-1.4,0,2.4]].map(carPt);
     ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();sh.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.fill()}
@@ -732,6 +843,16 @@ function drawCar(){
     const pp=[[sx,.55,-2.12],[sx+.45,.55,-2.12],[sx+.45,.85,-2.12],[sx,.85,-2.12]].map(carPt);
     ctx.fillStyle=braking?'#ff2a1a':'#6a1710';ctx.shadowColor='#ff2a1a';ctx.shadowBlur=braking?18:0;
     ctx.beginPath();pp.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.fill();ctx.shadowBlur=0;
+  }
+  if(blind&&(st==='run'||st==='stalling')){ // 先の道が分からず、あせって汗をかく
+    const t=performance.now()/1000;
+    for(let k=0;k<8;k++){
+      const side=k%2?1:-1,ph=(t*1.25+k*.137)%1,zz=-.9+((k*5)%8)*.28;
+      const q=carPt([side*(1.0+ph*1.9),1.35+(2.5*ph-3.6*ph*ph),zz]);if(q[2]<2)continue;
+      const r=.2*F/q[2]*(1-ph*.25),a=Math.min(1,(1-ph)*1.6);
+      ctx.fillStyle=`rgba(140,220,255,${a})`;ctx.strokeStyle=`rgba(235,250,255,${a*.9})`;ctx.lineWidth=Math.max(1,r*.18);
+      ctx.beginPath();ctx.moveTo(q[0],q[1]-r*2.3);ctx.lineTo(q[0]+r*.92,q[1]-r*.35);ctx.arc(q[0],q[1],r,-.38,Math.PI+.38);ctx.closePath();ctx.fill();ctx.stroke();
+    }
   }
 }
 function off(s){
@@ -817,8 +938,9 @@ function render(){
   });
   drawStart();drawFinish();
   if(!fall)drawCar();
-  $('spd').firstChild.nodeValue=Math.round(v*3.6);
-  $('tm').textContent=ENDLESS?Math.max(0,Math.round(s-START))+' m':fmt(time);
+  cells($('spdn'),String(Math.round(v*3.6)).padStart(3,'\u00a0'));
+  cells($('tm'),fmt(time));$('tm').classList.toggle('loss',blind&&st==='run');
+  {const f=x=>Math.min(99.99,x).toFixed(2).padStart(5,'0');TRIP.set(f(Math.max(0,s-START)/1000));if(!ENDLESS)TRIP2.set(f(Math.max(0,fin-s)/1000))}
   $('pg').style.width=Math.min(100,s/fin*100)+'%';
 }
 let last=0;
